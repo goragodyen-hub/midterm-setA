@@ -633,6 +633,57 @@
             filter: brightness(1.04);
         }
 
+        /* PDF Download Bar */
+        .pdf-section {
+            margin-top: 2rem;
+            background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 56%, var(--clay-cream-deep) 100%);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.65rem;
+            box-shadow: var(--shadow-clay-card);
+        }
+
+        .pdf-section h3 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .pdf-section p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+        }
+
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .pdf-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: var(--clay-recessed);
+            padding: 0.78rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.86rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-clay-recessed);
+            transition: var(--transition);
+        }
+
+        .pdf-link:hover {
+            transform: translateY(-2px);
+            background: #FAF4EA;
+            color: var(--clay-terracotta-deep);
+            box-shadow: var(--shadow-clay-cream-tile);
+        }
+
         footer {
             margin-top: 2.25rem;
             text-align: center;
@@ -796,6 +847,17 @@
                 </div>
             </section>
         </main>
+
+        <section class="pdf-section">
+            <h3>📄 ดาวน์โหลดเอกสาร PDF (พร้อมพิมพ์ A4)</h3>
+            <p>รวมทั้งแบบเรียนและแบบทดสอบในรูปแบบไฟล์ PDF สำหรับพิมพ์ลงกระดาษหรือเปิดอ่านใน GoodNotes / iPad</p>
+            <div class="pdf-grid">
+                <a class="pdf-link" href="./pdf/Extra-English-Cheat-Sheet-SetA.pdf" target="_blank">📄 Extra English — Cheat Sheet (Set A)</a>
+                <a class="pdf-link" href="./pdf/Extra-English-Test-60-Items-SetA.pdf" target="_blank">📝 Extra English — ข้อสอบ 60 ข้อ (Set A)</a>
+                <a class="pdf-link" href="./pdf/Past-Simple-vs-Past-Continuous.pdf" target="_blank">📄 Past Simple vs. Past Continuous</a>
+                <a class="pdf-link" href="./pdf/Play-Go-Do-Guide-and-Test.pdf" target="_blank">📄 Play vs. Go vs. Do (คู่มือ + แบบฝึกหัด)</a>
+            </div>
+        </section>
 
         <footer>
             English Mid-Term Study Hub • Warm Claymorphism Theme (WaveDrop2)
