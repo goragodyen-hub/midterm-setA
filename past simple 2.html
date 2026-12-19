@@ -4,74 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* ==========================================================================
-           CSS VARIABLES & THEME SYSTEM (DEFAULT: DARK MODE FOR IPAD / DESKTOP)
+           WaveDrop2 — Warm Earthy 3D Claymorphism & Bento Design System
            ========================================================================== */
         :root {
-            --bg-body: #0b1120;
-            --bg-header: rgba(15, 23, 42, 0.92);
-            --bg-card: #1e293b;
-            --bg-sub: #0f172a;
-            --bg-input: #090e1a;
-            --text-main: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --border-subtle: rgba(51, 65, 85, 0.6);
+            --bg-body: #F3E4D0;
+            --bg-header: rgba(250, 244, 234, 0.94);
+            --bg-card: #F6EFE3;
+            --bg-sub: #EAE0CF;
+            --bg-input: #FAF4EA;
+            --text-main: #594737;
+            --text-secondary: #7B6856;
+            --text-muted: #9D8B78;
+            --border-color: rgba(145, 115, 84, 0.28);
+            --border-subtle: rgba(145, 115, 84, 0.18);
 
-            --cyan: #38bdf8;
-            --cyan-bg: rgba(56, 189, 248, 0.14);
-            --cyan-border: rgba(56, 189, 248, 0.35);
+            --cyan: #C57546;
+            --cyan-bg: rgba(227, 148, 100, 0.18);
+            --cyan-border: rgba(227, 148, 100, 0.45);
 
-            --amber: #fbbf24;
-            --amber-bg: rgba(251, 191, 36, 0.14);
-            --amber-border: rgba(251, 191, 36, 0.35);
+            --amber: #B87D2F;
+            --amber-bg: rgba(232, 178, 104, 0.22);
+            --amber-border: rgba(232, 178, 104, 0.5);
 
-            --emerald: #34d399;
-            --emerald-bg: rgba(52, 211, 153, 0.15);
-            --emerald-border: rgba(52, 211, 153, 0.4);
+            --emerald: #5E7042;
+            --emerald-bg: rgba(151, 164, 121, 0.22);
+            --emerald-border: rgba(151, 164, 121, 0.5);
 
-            --rose: #fb7185;
-            --rose-bg: rgba(251, 113, 133, 0.15);
-            --rose-border: rgba(251, 113, 133, 0.4);
+            --rose: #B95B4E;
+            --rose-bg: rgba(217, 118, 104, 0.18);
+            --rose-border: rgba(217, 118, 104, 0.48);
 
-            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
-            --font-th: "Sarabun", "Prompt", "Thonburi", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-en: "SF Pro Text", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+            --shadow-card:
+                0 14px 30px rgba(122, 94, 66, 0.14),
+                0 4px 10px rgba(122, 94, 66, 0.08),
+                inset 3px 3px 7px rgba(255, 253, 248, 0.9),
+                inset -4px -5px 10px rgba(145, 115, 84, 0.14);
+            --font-th: "Nunito", "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-en: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
         }
 
-        /* LIGHT / PRINT A4 MODE */
+        /* CLEAN WHITE / PRINT A4 MODE */
         body.light-mode {
-            --bg-body: #f1f5f9;
+            --bg-body: #f8fafc;
             --bg-header: rgba(255, 255, 255, 0.96);
             --bg-card: #ffffff;
-            --bg-sub: #f8fafc;
+            --bg-sub: #f1f5f9;
             --bg-input: #ffffff;
             --text-main: #0f172a;
             --text-secondary: #1e293b;
             --text-muted: #475569;
             --border-color: #cbd5e1;
             --border-subtle: #e2e8f0;
-
-            --cyan: #0284c7;
-            --cyan-bg: #e0f2fe;
-            --cyan-border: #7dd3fc;
-
-            --amber: #b45309;
-            --amber-bg: #fef3c7;
-            --amber-border: #fcd34d;
-
-            --emerald: #047857;
-            --emerald-bg: #d1fae5;
-            --emerald-border: #6ee7b7;
-
-            --rose: #be123c;
-            --rose-bg: #ffe4e6;
-            --rose-border: #fda4af;
-
             --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
         }
+
+        body.light-mode .scenic-backdrop {
+            opacity: 0.12;
+        }
+
+        /* WaveDrop2 Scenic Backdrop */
+        .scenic-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            transition: opacity 0.25s ease;
+        }
+        .scenic-sun {
+            position: absolute; top: -45px; right: 6%; width: 240px; height: 240px; border-radius: 50%;
+            background: radial-gradient(circle at 38% 35%, #FCE0BE 0%, #F4C394 55%, rgba(244, 195, 148, 0) 78%);
+            box-shadow: inset -12px -12px 26px rgba(212, 145, 92, 0.25); opacity: 0.9;
+        }
+        .scenic-dune { position: absolute; border-radius: 50%; pointer-events: none; }
+        .dune-far { width: 120vw; height: 460px; left: -15vw; bottom: 14%; background: linear-gradient(180deg, #F4E6D3 0%, #E7D0B5 100%); box-shadow: inset 0 12px 28px rgba(255, 252, 245, 0.75); opacity: 0.72; }
+        .dune-mid { width: 110vw; height: 390px; right: -18vw; bottom: -6%; background: linear-gradient(180deg, #EFE0CA 0%, #DEC3A2 100%); box-shadow: inset 0 14px 28px rgba(255, 250, 242, 0.7); opacity: 0.85; }
+        .dune-near { width: 95vw; height: 280px; left: -12vw; bottom: -110px; background: linear-gradient(180deg, #F5E8D6 0%, #E2C7A8 100%); box-shadow: inset 0 10px 22px rgba(255, 252, 245, 0.85); }
+        .scenic-water { position: absolute; left: 0; right: 0; bottom: 130px; height: 54px; background: linear-gradient(180deg, rgba(215, 224, 224, 0) 0%, rgba(208, 219, 220, 0.42) 50%, rgba(215, 224, 224, 0) 100%); }
+        .scenic-leaves { position: absolute; filter: drop-shadow(0 8px 14px rgba(102, 85, 62, 0.16)); }
+        .leaves-top-left { top: -18px; left: -24px; width: 210px; height: 210px; }
+        .leaves-bottom-left { bottom: 24px; left: -26px; width: 230px; height: 230px; }
+
+        body:not(.light-mode) {
+            background: linear-gradient(168deg, #FAF3E8 0%, #F3E4D0 44%, #E7D0B5 78%, #D9BC9B 100%) !important;
+            background-attachment: fixed !important;
+        }
+        main, header { position: relative; z-index: 1; }
+        header { z-index: 100; }
+        .card, .q-card, .cartoon-card { border-radius: 22px !important; }
+        .btn, .tab-btn { border-radius: 9999px !important; }
+        @media print { .scenic-backdrop { display: none !important; } }
 
         /* ==========================================================================
            BASE & RESET STYLES
@@ -600,6 +627,24 @@
     </style>
 </head>
 <body>
+    <!-- WaveDrop2 Scenic Backdrop -->
+    <div class="scenic-backdrop" aria-hidden="true">
+        <div class="scenic-sun"></div>
+        <div class="scenic-dune dune-far"></div>
+        <div class="scenic-dune dune-mid"></div>
+        <div class="scenic-dune dune-near"></div>
+        <div class="scenic-water"></div>
+        <svg class="scenic-leaves leaves-top-left" viewBox="0 0 220 220" fill="none">
+            <ellipse cx="42" cy="54" rx="46" ry="22" transform="rotate(-38 42 54)" fill="#A3B086" opacity="0.82"/>
+            <ellipse cx="96" cy="36" rx="40" ry="18" transform="rotate(-14 96 36)" fill="#B5C099" opacity="0.72"/>
+            <ellipse cx="24" cy="116" rx="44" ry="20" transform="rotate(-62 24 116)" fill="#8C9970" opacity="0.76"/>
+        </svg>
+        <svg class="scenic-leaves leaves-bottom-left" viewBox="0 0 240 240" fill="none">
+            <ellipse cx="38" cy="172" rx="56" ry="24" transform="rotate(-32 38 172)" fill="#97A479" opacity="0.78"/>
+            <ellipse cx="92" cy="204" rx="48" ry="20" transform="rotate(-12 92 204)" fill="#AEBA92" opacity="0.7"/>
+            <ellipse cx="18" cy="114" rx="42" ry="18" transform="rotate(-55 18 114)" fill="#7E8B62" opacity="0.65"/>
+        </svg>
+    </div>
 
     <!-- =====================================================================
          STICKY HEADER & CONTROLS
