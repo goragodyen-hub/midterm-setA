@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>English Mid-Term Study Hub (ม.2)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,6 +263,39 @@
             font-size: 0.86rem;
             color: var(--text-secondary);
             font-weight: 600;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-full);
+            background: linear-gradient(145deg, var(--clay-terracotta-light), var(--clay-terracotta));
+            color: var(--text-on-color);
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--shadow-clay-tile);
+            transition: var(--transition);
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-clay-btn-hover);
+        }
+
+        .refresh-btn:active {
+            transform: scale(0.96);
         }
 
         .status-indicator {
@@ -645,9 +681,12 @@
                     <p>ศูนย์รวมบทเรียนและข้อสอบติวเข้มกลางภาค</p>
                 </div>
             </div>
-            <div class="status-indicator">
-                <span class="status-dot"></span>
-                <span>พร้อมใช้งาน</span>
+            <div class="nav-right">
+                <button type="button" class="refresh-btn" id="btnForceRefresh" title="โหลดเนื้อหาเวอร์ชันล่าสุด (สำหรับ Add to Home Screen)">🔄 อัปเดต</button>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>พร้อมใช้งาน</span>
+                </div>
             </div>
         </header>
 
@@ -768,6 +807,31 @@
                     sec.classList.toggle('is-hidden', !match);
                 });
             });
+        });
+
+        // Force Refresh & Cache-Busting (รองรับ iPad/iPhone Add to Home Screen)
+        const sessionVer = Date.now();
+        document.querySelectorAll('a.lesson-card').forEach((card) => {
+            const baseHref = card.getAttribute('href').split('?')[0];
+            card.setAttribute('href', `${baseHref}?v=${sessionVer}`);
+        });
+
+        const refreshBtn = document.getElementById('btnForceRefresh');
+        refreshBtn.addEventListener('click', async () => {
+            refreshBtn.textContent = '⏳ กำลังอัปเดต...';
+            refreshBtn.disabled = true;
+            try {
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map((k) => caches.delete(k)));
+                }
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map((r) => r.unregister()));
+                }
+            } catch (_) {}
+            const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+            window.location.replace(`${cleanUrl}?v=${Date.now()}`);
         });
     </script>
 </body>
