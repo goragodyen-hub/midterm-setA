@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Mid-Term Study Hub (ม.2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===================================================================
+           WaveDrop2 — Warm Earthy 3D Claymorphism & Bento Design System
+           =================================================================== */
+        :root {
+            /* Warm Sand & Sunlit Canvas */
+            --bg-sky: #FAF3E8;
+            --bg-sand-light: #F3E4D0;
+            --bg-sand-mid: #E7D0B5;
+            --bg-sand-deep: #D9BC9B;
+
+            /* Clay Surfaces */
+            --clay-cream: #F6EFE3;
+            --clay-cream-deep: #EDE2D1;
+            --clay-recessed: #EAE0CF;
+
+            --clay-sage: #97A479;
+            --clay-sage-light: #AEBA91;
+            --clay-sage-deep: #6E7B52;
+
+            --clay-terracotta: #E39464;
+            --clay-terracotta-light: #F0AE84;
+            --clay-terracotta-deep: #C57546;
+
+            --clay-honey: #E8B268;
+            --clay-honey-light: #F2C786;
+            --clay-honey-deep: #B87D2F;
+
+            /* Warm Espresso Typography */
+            --text-primary: #594737;
+            --text-secondary: #7B6856;
+            --text-muted: #9D8B78;
+            --text-on-color: #FAF4EB;
+
+            /* Tactile 3D Clay Shadows */
+            --shadow-clay-card:
+                0 14px 30px rgba(122, 94, 66, 0.14),
+                0 4px 10px rgba(122, 94, 66, 0.08),
+                inset 3px 3px 7px rgba(255, 253, 248, 0.9),
+                inset -4px -5px 10px rgba(145, 115, 84, 0.14);
+
+            --shadow-clay-tile:
+                0 10px 20px rgba(118, 90, 62, 0.2),
+                0 3px 6px rgba(118, 90, 62, 0.12),
+                inset 3px 3px 6px rgba(255, 252, 245, 0.55),
+                inset -4px -5px 8px rgba(95, 70, 46, 0.22);
+
+            --shadow-clay-cream-tile:
+                0 8px 18px rgba(118, 90, 62, 0.14),
+                0 3px 6px rgba(118, 90, 62, 0.09),
+                inset 3px 3px 7px rgba(255, 253, 248, 0.95),
+                inset -4px -5px 9px rgba(145, 115, 84, 0.15);
+
+            --shadow-clay-recessed:
+                inset 3px 3px 7px rgba(135, 108, 80, 0.18),
+                inset -3px -3px 6px rgba(255, 252, 246, 0.85);
+
+            --shadow-clay-btn-hover:
+                0 14px 26px rgba(118, 90, 62, 0.22),
+                0 4px 10px rgba(118, 90, 62, 0.12),
+                inset 3px 3px 7px rgba(255, 253, 248, 0.65),
+                inset -4px -5px 9px rgba(95, 70, 46, 0.22);
+
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            --radius-xl: 30px;
+            --radius-full: 9999px;
+
+            --font-main: 'Nunito', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background-color: #F5ECE0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(168deg, var(--bg-sky) 0%, var(--bg-sand-light) 44%, var(--bg-sand-mid) 78%, var(--bg-sand-deep) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scenic 3D Sand Dunes & Botanical Backdrop */
+        .scenic-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .scenic-sun {
+            position: absolute;
+            top: -45px;
+            right: 6%;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 35%, #FCE0BE 0%, #F4C394 55%, rgba(244, 195, 148, 0) 78%);
+            box-shadow: inset -12px -12px 26px rgba(212, 145, 92, 0.25);
+            opacity: 0.9;
+        }
+
+        .scenic-dune {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .dune-far {
+            width: 120vw;
+            height: 460px;
+            left: -15vw;
+            bottom: 14%;
+            background: linear-gradient(180deg, #F4E6D3 0%, #E7D0B5 100%);
+            box-shadow: inset 0 12px 28px rgba(255, 252, 245, 0.75);
+            opacity: 0.72;
+        }
+
+        .dune-mid {
+            width: 110vw;
+            height: 390px;
+            right: -18vw;
+            bottom: -6%;
+            background: linear-gradient(180deg, #EFE0CA 0%, #DEC3A2 100%);
+            box-shadow: inset 0 14px 28px rgba(255, 250, 242, 0.7);
+            opacity: 0.85;
+        }
+
+        .dune-near {
+            width: 95vw;
+            height: 280px;
+            left: -12vw;
+            bottom: -110px;
+            background: linear-gradient(180deg, #F5E8D6 0%, #E2C7A8 100%);
+            box-shadow: inset 0 10px 22px rgba(255, 252, 245, 0.85);
+        }
+
+        .scenic-water {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 130px;
+            height: 54px;
+            background: linear-gradient(180deg, rgba(215, 224, 224, 0) 0%, rgba(208, 219, 220, 0.42) 50%, rgba(215, 224, 224, 0) 100%);
+        }
+
+        .scenic-leaves {
+            position: absolute;
+            filter: drop-shadow(0 8px 14px rgba(102, 85, 62, 0.16));
+        }
+
+        .leaves-top-left {
+            top: -18px;
+            left: -24px;
+            width: 210px;
+            height: 210px;
+        }
+
+        .leaves-bottom-left {
+            bottom: 24px;
+            left: -26px;
+            width: 230px;
+            height: 230px;
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1020px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 2.5rem;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.5rem 0.25rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 60%, var(--clay-cream-deep) 100%);
+            box-shadow: var(--shadow-clay-cream-tile);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .brand-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.22rem 0.68rem;
+            background: var(--clay-sage);
+            color: var(--text-on-color);
+            border-radius: var(--radius-full);
+            box-shadow:
+                0 4px 10px rgba(110, 123, 82, 0.26),
+                inset 1px 1px 3px rgba(255, 255, 255, 0.45),
+                inset -2px -2px 4px rgba(85, 96, 62, 0.25);
+        }
+
+        .brand p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 1rem;
+            background: var(--clay-cream);
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--clay-sage-deep);
+            box-shadow: var(--shadow-clay-cream-tile);
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--clay-sage);
+            box-shadow: 0 0 0 3px rgba(151, 164, 121, 0.28);
+            animation: pulseSage 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseSage {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.84); opacity: 0.6; }
+        }
+
+        /* Hero Bento Banner */
+        .hero-bento {
+            position: relative;
+            background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 52%, var(--clay-cream-deep) 100%);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-clay-card);
+            padding: 1.85rem 2rem;
+            margin-bottom: 1.75rem;
+            overflow: hidden;
+        }
+
+        .hero-bento h2 {
+            font-size: clamp(1.45rem, 3vw, 2rem);
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            line-height: 1.28;
+        }
+
+        .hero-bento p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            font-weight: 600;
+            max-width: 640px;
+        }
+
+        .hero-decor-pebble {
+            position: absolute;
+            right: 26px;
+            bottom: -18px;
+            width: 84px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--clay-terracotta-light), var(--clay-terracotta));
+            box-shadow: inset 3px 3px 6px rgba(255, 250, 242, 0.5), inset -4px -4px 8px rgba(160, 88, 44, 0.25);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* Subject Filter Pills */
+        .subject-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1.15rem;
+        }
+
+        .subject-tab {
+            border: none;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 0.52rem 1.1rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            color: var(--text-primary);
+            background: var(--clay-recessed);
+            box-shadow: var(--shadow-clay-recessed);
+            transition: var(--transition);
+        }
+
+        .subject-tab:hover {
+            transform: translateY(-1px);
+            background: #FAF4EA;
+        }
+
+        .subject-tab.active {
+            color: var(--text-on-color);
+            background: linear-gradient(145deg, var(--clay-terracotta-light), var(--clay-terracotta));
+            box-shadow: var(--shadow-clay-tile);
+        }
+
+        .subject-tab.active[data-filter="main"] {
+            background: linear-gradient(145deg, var(--clay-sage-light), var(--clay-sage));
+        }
+
+        /* Subject Sections */
+        .subjects-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .subject-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .subject-section.is-hidden {
+            display: none;
+        }
+
+        .subject-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0.9rem 1.35rem;
+            background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 62%, var(--clay-cream-deep) 100%);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-clay-cream-tile);
+            border-left: 6px solid var(--clay-terracotta);
+        }
+
+        .subject-header.main-eng {
+            border-left-color: var(--clay-sage);
+        }
+
+        .subject-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .subject-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            color: var(--text-on-color);
+            background: linear-gradient(145deg, var(--clay-terracotta-light), var(--clay-terracotta));
+            box-shadow: var(--shadow-clay-tile);
+            flex-shrink: 0;
+        }
+
+        .subject-header.main-eng .subject-num {
+            background: linear-gradient(145deg, var(--clay-sage-light), var(--clay-sage));
+        }
+
+        .subject-header h3 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .subject-header p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .subject-count {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.32rem 0.85rem;
+            border-radius: var(--radius-full);
+            background: var(--clay-recessed);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-clay-recessed);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+            gap: 1.35rem;
+            align-content: start;
+        }
+
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+            background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 56%, var(--clay-cream-deep) 100%);
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-clay-card);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-clay-btn-hover);
+        }
+
+        .lesson-card.terracotta:hover {
+            border-color: var(--clay-terracotta);
+        }
+
+        .lesson-card.sage:hover {
+            border-color: var(--clay-sage);
+        }
+
+        .lesson-card.honey:hover {
+            border-color: var(--clay-honey);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.78rem;
+            border-radius: var(--radius-full);
+            color: var(--text-on-color);
+            box-shadow:
+                0 4px 10px rgba(118, 90, 62, 0.2),
+                inset 1px 1px 3px rgba(255, 255, 255, 0.45),
+                inset -2px -2px 4px rgba(85, 62, 42, 0.2);
+        }
+
+        .lesson-card.terracotta .tag {
+            background: linear-gradient(145deg, var(--clay-terracotta-light), var(--clay-terracotta));
+        }
+
+        .lesson-card.sage .tag {
+            background: linear-gradient(145deg, var(--clay-sage-light), var(--clay-sage));
+        }
+
+        .lesson-card.honey .tag {
+            background: linear-gradient(145deg, var(--clay-honey-light), var(--clay-honey));
+        }
+
+        .emoji-tile {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: var(--clay-recessed);
+            box-shadow: var(--shadow-clay-recessed);
+            display: grid;
+            place-items: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+
+        .lesson-card h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+            line-height: 1.3;
+        }
+
+        .lesson-card .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.48;
+        }
+
+        .lesson-card .desc {
+            color: var(--text-muted);
+            font-size: 0.89rem;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1.45rem;
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--text-on-color);
+            box-shadow: var(--shadow-clay-tile);
+            transition: var(--transition);
+        }
+
+        .lesson-card.terracotta .card-cta {
+            background: linear-gradient(145deg, var(--clay-terracotta-light) 0%, var(--clay-terracotta) 55%, var(--clay-terracotta-deep) 100%);
+        }
+
+        .lesson-card.sage .card-cta {
+            background: linear-gradient(145deg, var(--clay-sage-light) 0%, var(--clay-sage) 55%, var(--clay-sage-deep) 100%);
+        }
+
+        .lesson-card.honey .card-cta {
+            background: linear-gradient(145deg, var(--clay-honey-light) 0%, var(--clay-honey) 55%, var(--clay-honey-deep) 100%);
+        }
+
+        .lesson-card:hover .card-cta {
+            filter: brightness(1.04);
+        }
+
+        footer {
+            margin-top: 2.25rem;
+            text-align: center;
+            padding: 1.1rem 1rem 0.25rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .app-shell {
+                padding: 1.1rem 0.85rem 2rem;
+            }
+            .hero-bento {
+                padding: 1.4rem 1.25rem;
+                border-radius: 24px;
+            }
+            .lesson-card {
+                padding: 1.35rem;
+                border-radius: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WaveDrop2 Organic 3D Sand Dunes & Botanical Scenic Backdrop -->
+    <div class="scenic-backdrop" aria-hidden="true">
+        <div class="scenic-sun"></div>
+        <div class="scenic-dune dune-far"></div>
+        <div class="scenic-dune dune-mid"></div>
+        <div class="scenic-dune dune-near"></div>
+        <div class="scenic-water"></div>
+        <svg class="scenic-leaves leaves-top-left" viewBox="0 0 220 220" fill="none">
+            <ellipse cx="42" cy="54" rx="46" ry="22" transform="rotate(-38 42 54)" fill="#A3B086" opacity="0.82"/>
+            <ellipse cx="96" cy="36" rx="40" ry="18" transform="rotate(-14 96 36)" fill="#B5C099" opacity="0.72"/>
+            <ellipse cx="24" cy="116" rx="44" ry="20" transform="rotate(-62 24 116)" fill="#8C9970" opacity="0.76"/>
+        </svg>
+        <svg class="scenic-leaves leaves-bottom-left" viewBox="0 0 240 240" fill="none">
+            <ellipse cx="38" cy="172" rx="56" ry="24" transform="rotate(-32 38 172)" fill="#97A479" opacity="0.78"/>
+            <ellipse cx="92" cy="204" rx="48" ry="20" transform="rotate(-12 92 204)" fill="#AEBA92" opacity="0.7"/>
+            <ellipse cx="18" cy="114" rx="42" ry="18" transform="rotate(-55 18 114)" fill="#7E8B62" opacity="0.65"/>
+        </svg>
+    </div>
+
+    <div class="app-shell">
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">📚</div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1>English Mid-Term Study Hub</h1>
+                        <span class="brand-badge">ม.2 • Localhost</span>
+                    </div>
+                    <p>ศูนย์รวมบทเรียนและข้อสอบติวเข้มกลางภาค</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>พร้อมใช้งาน</span>
+            </div>
+        </header>
+
+        <section class="hero-bento">
+            <h2>เลือกหมวดวิชาที่ต้องการติวเข้ม</h2>
+            <p>แยกหมวดหมู่ระหว่าง <strong>Extra English</strong> และ <strong>Main English</strong> เพื่อเลือกทำแบบฝึกหัดและทบทวนได้สะดวกทั้งคอมพิวเตอร์และ iPad</p>
+            <div class="subject-tabs" role="tablist" aria-label="เลือกหมวดวิชา">
+                <button type="button" class="subject-tab active" data-filter="all">ทั้งหมด (2 หมวด)</button>
+                <button type="button" class="subject-tab" data-filter="extra">1. Extra English</button>
+                <button type="button" class="subject-tab" data-filter="main">2. Main English</button>
+            </div>
+            <span class="hero-decor-pebble" aria-hidden="true"></span>
+        </section>
+
+        <main class="subjects-wrap">
+            <!-- 1. Extra English -->
+            <section class="subject-section" data-subject="extra">
+                <div class="subject-header extra-eng">
+                    <div class="subject-header-left">
+                        <div class="subject-num">1</div>
+                        <div>
+                            <h3>Extra English</h3>
+                            <p>วิชาทักษะภาษาอังกฤษเพิ่มเติม (EN22201)</p>
+                        </div>
+                    </div>
+                    <span class="subject-count">2 รายการ</span>
+                </div>
+
+                <div class="cards-grid">
+                    <a class="lesson-card sage" href="lesson1.html">
+                        <div>
+                            <div class="card-top">
+                                <span class="tag">EN22201 • Cheat Sheet</span>
+                                <div class="emoji-tile">📖</div>
+                            </div>
+                            <h3>Extra English III — Cheat Sheet</h3>
+                            <p class="subtitle">ใบสรุปเนื้อหาฉบับพกพา (Lesson 1)</p>
+                            <p class="desc">สรุป Reading Analysis, Sentence Types (SP/CP/CX/X), การใช้ so / because / therefore, กฎ Title Case และ Proofreading Checklist</p>
+                        </div>
+                        <div class="card-cta">เปิดอ่านสรุปเนื้อหา Lesson 1 →</div>
+                    </a>
+
+                    <a class="lesson-card terracotta" href="Extra%20Midterm1.html">
+                        <div>
+                            <div class="card-top">
+                                <span class="tag">EN22201 • 60 Items</span>
+                                <div class="emoji-tile">📝</div>
+                            </div>
+                            <h3>Extra English III — Full Practice Test</h3>
+                            <p class="subtitle">ข้อสอบฝึกหัดทักษะภาษาอังกฤษ 60 ข้อ (6 พาร์ทครบชุด)</p>
+                            <p class="desc">Context Clues, Reading, Fill-in &amp; Sequence, Sentence Types, So/Because/Therefore และ Title Case &amp; Proofreading</p>
+                        </div>
+                        <div class="card-cta">เข้าทำข้อสอบ Extra Midterm 1 →</div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. Main English -->
+            <section class="subject-section" data-subject="main">
+                <div class="subject-header main-eng">
+                    <div class="subject-header-left">
+                        <div class="subject-num">2</div>
+                        <div>
+                            <h3>Main English</h3>
+                            <p>วิชาภาษาอังกฤษพื้นฐาน ม.2 (Grammar &amp; Vocabulary)</p>
+                        </div>
+                    </div>
+                    <span class="subject-count">2 บทเรียน</span>
+                </div>
+
+                <div class="cards-grid">
+                    <a class="lesson-card sage" href="past%20simple%202.html">
+                        <div>
+                            <div class="card-top">
+                                <span class="tag">Grammar • Lesson 1</span>
+                                <div class="emoji-tile">⏳</div>
+                            </div>
+                            <h3>Past Simple vs. Past Continuous</h3>
+                            <p class="subtitle">ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</p>
+                            <p class="desc">เปรียบเทียบการใช้ Past Simple และ Past Continuous, When / While พร้อมตัวอย่างและแบบฝึกหัด</p>
+                        </div>
+                        <div class="card-cta">เข้าสู่บทเรียน Past Simple 2 →</div>
+                    </a>
+
+                    <a class="lesson-card honey" href="play%2Cgo%2Cdo2.html">
+                        <div>
+                            <div class="card-top">
+                                <span class="tag">Vocabulary • Lesson 2</span>
+                                <div class="emoji-tile">🏅</div>
+                            </div>
+                            <h3>Play vs. Go vs. Do</h3>
+                            <p class="subtitle">คู่มือติวและแบบฝึกหัดภาษาอังกฤษ ม.2 (ฉบับใหม่)</p>
+                            <p class="desc">3-Step Decision Tree แยกแยะ Play / Go / Do พร้อมแบบฝึกเลือกตอบ 12 ข้อ เติมคำผัน Tense 10 ข้อ และเกมจัดหมวดหมู่ 15 คำ</p>
+                        </div>
+                        <div class="card-cta">เข้าสู่บทเรียน Play, Go, Do →</div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            English Mid-Term Study Hub • Warm Claymorphism Theme (WaveDrop2)
+        </footer>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.subject-tab');
+        const sections = document.querySelectorAll('.subject-section');
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const filter = tab.getAttribute('data-filter');
+                tabs.forEach((t) => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                sections.forEach((sec) => {
+                    const match = filter === 'all' || sec.getAttribute('data-subject') === filter;
+                    sec.classList.toggle('is-hidden', !match);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EN22201 Extra English III - Full Practice Test (60 Items)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===================================================================
+       WaveDrop2 — Warm Earthy 3D Claymorphism & Bento Design System
+       =================================================================== */
+    :root {
+      /* Warm Sand & Sunlit Canvas */
+      --bg-sky: #FAF3E8;
+      --bg-sand-light: #F3E4D0;
+      --bg-sand-mid: #E7D0B5;
+      --bg-sand-deep: #D9BC9B;
+
+      /* Clay Surfaces */
+      --clay-cream: #F6EFE3;
+      --clay-cream-deep: #EDE2D1;
+      --clay-recessed: #EAE0CF;
+
+      --clay-sage: #97A479;
+      --clay-sage-light: #AEBA91;
+      --clay-sage-deep: #6E7B52;
+
+      --clay-terracotta: #E39464;
+      --clay-terracotta-light: #F0AE84;
+      --clay-terracotta-deep: #C57546;
+
+      --clay-honey: #E8B268;
+      --clay-honey-light: #F2C786;
+      --clay-honey-deep: #B87D2F;
+
+      --clay-rose: #D97668;
+      --clay-rose-deep: #B95B4E;
+
+      /* Warm Espresso Typography */
+      --text-primary: #594737;
+      --text-secondary: #7B6856;
+      --text-muted: #9D8B78;
+      --text-on-color: #FAF4EB;
+
+      /* Tactile 3D Clay Shadows */
+      --shadow-clay-card:
+        0 14px 30px rgba(122, 94, 66, 0.14),
+        0 4px 10px rgba(122, 94, 66, 0.08),
+        inset 3px 3px 7px rgba(255, 253, 248, 0.9),
+        inset -4px -5px 10px rgba(145, 115, 84, 0.14);
+
+      --shadow-clay-tile:
+        0 10px 20px rgba(118, 90, 62, 0.2),
+        0 3px 6px rgba(118, 90, 62, 0.12),
+        inset 3px 3px 6px rgba(255, 252, 245, 0.55),
+        inset -4px -5px 8px rgba(95, 70, 46, 0.22);
+
+      --shadow-clay-cream-tile:
+        0 8px 18px rgba(118, 90, 62, 0.14),
+        0 3px 6px rgba(118, 90, 62, 0.09),
+        inset 3px 3px 7px rgba(255, 253, 248, 0.95),
+        inset -4px -5px 9px rgba(145, 115, 84, 0.15);
+
+      --shadow-clay-recessed:
+        inset 3px 3px 7px rgba(135, 108, 80, 0.18),
+        inset -3px -3px 6px rgba(255, 252, 246, 0.85);
+
+      --shadow-clay-btn-hover:
+        0 14px 26px rgba(118, 90, 62, 0.22),
+        0 4px 10px rgba(118, 90, 62, 0.12),
+        inset 3px 3px 7px rgba(255, 253, 248, 0.65),
+        inset -4px -5px 9px rgba(95, 70, 46, 0.22);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+      --radius-full: 9999px;
+
+      --font-main: 'Nunito', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: #F5ECE0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(168deg, var(--bg-sky) 0%, var(--bg-sand-light) 44%, var(--bg-sand-mid) 78%, var(--bg-sand-deep) 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      line-height: 1.65;
+      padding: 1.75rem 1rem 4.5rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scenic 3D Sand Dunes & Botanical Backdrop (WaveDrop2) */
+    .scenic-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .scenic-sun {
+      position: absolute;
+      top: -45px;
+      right: 6%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FCE0BE 0%, #F4C394 55%, rgba(244, 195, 148, 0) 78%);
+      box-shadow: inset -12px -12px 26px rgba(212, 145, 92, 0.25);
+      opacity: 0.9;
+    }
+
+    .scenic-dune {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .dune-far {
+      width: 120vw;
+      height: 460px;
+      left: -15vw;
+      bottom: 14%;
+      background: linear-gradient(180deg, #F4E6D3 0%, #E7D0B5 100%);
+      box-shadow: inset 0 12px 28px rgba(255, 252, 245, 0.75);
+      opacity: 0.72;
+    }
+
+    .dune-mid {
+      width: 110vw;
+      height: 390px;
+      right: -18vw;
+      bottom: -6%;
+      background: linear-gradient(180deg, #EFE0CA 0%, #DEC3A2 100%);
+      box-shadow: inset 0 14px 28px rgba(255, 250, 242, 0.7);
+      opacity: 0.85;
+    }
+
+    .dune-near {
+      width: 95vw;
+      height: 280px;
+      left: -12vw;
+      bottom: -110px;
+      background: linear-gradient(180deg, #F5E8D6 0%, #E2C7A8 100%);
+      box-shadow: inset 0 10px 22px rgba(255, 252, 245, 0.85);
+    }
+
+    .scenic-water {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 130px;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(215, 224, 224, 0) 0%, rgba(208, 219, 220, 0.42) 50%, rgba(215, 224, 224, 0) 100%);
+    }
+
+    .scenic-leaves {
+      position: absolute;
+      filter: drop-shadow(0 8px 14px rgba(102, 85, 62, 0.16));
+    }
+
+    .leaves-top-left {
+      top: -18px;
+      left: -24px;
+      width: 210px;
+      height: 210px;
+    }
+
+    .leaves-bottom-left {
+      bottom: 24px;
+      left: -26px;
+      width: 230px;
+      height: 230px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .home-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 60%, var(--clay-cream-deep) 100%);
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-clay-cream-tile);
+      transition: var(--transition);
+    }
+
+    .home-pill:hover {
+      transform: translateY(-2px);
+      color: var(--clay-terracotta-deep);
+      box-shadow: var(--shadow-clay-btn-hover);
+    }
+
+    .theme-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.9rem;
+      background: var(--clay-cream);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--clay-sage-deep);
+      box-shadow: var(--shadow-clay-cream-tile);
+    }
+
+    .theme-pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--clay-sage);
+      box-shadow: 0 0 0 3px rgba(151, 164, 121, 0.28);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2.1rem 1.75rem;
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 52%, var(--clay-cream-deep) 100%);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-clay-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      color: var(--text-primary);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    header strong {
+      color: var(--clay-terracotta-deep);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: 1.35rem;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--clay-cream);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-clay-cream-tile);
+      transition: var(--transition);
+    }
+
+    .nav-pills a:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, var(--clay-sage-light), var(--clay-sage));
+      color: var(--text-on-color);
+      box-shadow: var(--shadow-clay-tile);
+    }
+
+    .section-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 2.5rem 0 0.75rem;
+      padding: 0.7rem 1.15rem;
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 65%, var(--clay-cream-deep) 100%);
+      border-left: 6px solid var(--clay-terracotta);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-clay-cream-tile);
+    }
+
+    .section-title code,
+    .summary-box code {
+      font-family: var(--font-mono);
+      background: var(--clay-recessed);
+      color: var(--clay-terracotta-deep);
+      padding: 0.12rem 0.45rem;
+      border-radius: 8px;
+      font-size: 0.9em;
+      box-shadow: var(--shadow-clay-recessed);
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      padding-left: 0.35rem;
+    }
+
+    .passage-box {
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 60%, var(--clay-cream-deep) 100%);
+      border-left: 6px solid var(--clay-sage);
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.35rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-card);
+    }
+
+    .passage-box h3 {
+      color: var(--clay-sage-deep);
+      margin-bottom: 0.55rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .question-card {
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 58%, var(--clay-cream-deep) 100%);
+      border: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-clay-card);
+      transition: var(--transition);
+    }
+
+    .question-card.is-correct {
+      border-color: var(--clay-sage);
+      background: linear-gradient(155deg, #F6F8F0 0%, #EEF3E4 100%);
+    }
+
+    .question-card.is-incorrect {
+      border-color: var(--clay-rose);
+      background: linear-gradient(155deg, #FCF3F1 0%, #F8E5E1 100%);
+    }
+
+    .question-card.is-review {
+      border-color: var(--clay-honey);
+      background: linear-gradient(155deg, #FDF8EE 0%, #F9ECDA 100%);
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--clay-sage);
+      color: var(--text-on-color);
+      margin-left: 0.4rem;
+      font-weight: 700;
+      vertical-align: middle;
+      box-shadow:
+        0 4px 8px rgba(110, 123, 82, 0.25),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.45),
+        inset -2px -2px 4px rgba(85, 96, 62, 0.25);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    label.option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      background-color: var(--clay-recessed);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-recessed);
+    }
+
+    label.option:hover {
+      border-color: var(--clay-terracotta-light);
+      background-color: #FAF4EA;
+      transform: translateY(-1px);
+    }
+
+    label.option:has(input:checked) {
+      background: linear-gradient(155deg, #FAF4EA 0%, #F2E7D6 100%);
+      border-color: var(--clay-terracotta);
+      box-shadow: var(--shadow-clay-cream-tile);
+      font-weight: 600;
+    }
+
+    input[type="radio"] {
+      accent-color: var(--clay-terracotta-deep);
+      transform: scale(1.15);
+      margin-top: 0.25rem;
+      cursor: pointer;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background-color: var(--clay-recessed);
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      box-shadow: var(--shadow-clay-recessed);
+      transition: var(--transition);
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      background-color: #FAF4EA;
+      border-color: var(--clay-terracotta);
+      box-shadow: 0 0 0 4px rgba(227, 148, 100, 0.2), var(--shadow-clay-recessed);
+    }
+
+    .inline-input {
+      width: auto !important;
+      min-width: 145px;
+      display: inline-block;
+      padding: 0.35rem 0.7rem !important;
+      margin: 0.15rem 0.25rem;
+    }
+
+    .hint-text {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .word-bank {
+      background-color: var(--clay-recessed);
+      border: 2px dashed var(--clay-terracotta);
+      padding: 0.95rem 1.2rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.2rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-recessed);
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 0.95rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.91rem;
+      background-color: rgba(250, 244, 234, 0.85);
+      border-left: 4px solid var(--clay-terracotta);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-recessed);
+    }
+
+    .question-card.is-correct .explanation {
+      border-left-color: var(--clay-sage);
+    }
+
+    .question-card.is-incorrect .explanation {
+      border-left-color: var(--clay-rose);
+    }
+
+    .question-card.is-review .explanation {
+      border-left-color: var(--clay-honey);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2.5rem 0 1rem;
+      justify-content: center;
+    }
+
+    button {
+      padding: 0.9rem 2.1rem;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #submit-btn {
+      background: linear-gradient(145deg, var(--clay-terracotta-light) 0%, var(--clay-terracotta) 55%, var(--clay-terracotta-deep) 100%);
+      color: var(--text-on-color);
+      box-shadow: var(--shadow-clay-tile);
+    }
+
+    #submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-clay-btn-hover);
+      filter: brightness(1.03);
+    }
+
+    #reset-btn {
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 60%, var(--clay-cream-deep) 100%);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-cream-tile);
+    }
+
+    #reset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-clay-btn-hover);
+    }
+
+    #result-banner {
+      display: none;
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      background: linear-gradient(155deg, #FAF4EA 0%, var(--clay-cream) 52%, var(--clay-cream-deep) 100%);
+      border: 3px solid var(--clay-sage);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-clay-card);
+      margin-bottom: 2rem;
+    }
+
+    #result-banner h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    #score-feedback {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .summary-box {
+      background: linear-gradient(155deg, #FDF8EE 0%, #F7ECDA 100%);
+      border: 2px solid var(--clay-honey);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-clay-card);
+    }
+
+    .summary-box ul {
+      padding-left: 1.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .summary-box li {
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.1rem 0.75rem 3.5rem;
+      }
+      header {
+        padding: 1.5rem 1.1rem;
+        border-radius: 24px;
+      }
+      .question-card {
+        padding: 1.15rem 1.1rem;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- WaveDrop2 Organic 3D Sand Dunes & Botanical Scenic Backdrop -->
+  <div class="scenic-backdrop" aria-hidden="true">
+    <div class="scenic-sun"></div>
+    <div class="scenic-dune dune-far"></div>
+    <div class="scenic-dune dune-mid"></div>
+    <div class="scenic-dune dune-near"></div>
+    <div class="scenic-water"></div>
+    <svg class="scenic-leaves leaves-top-left" viewBox="0 0 220 220" fill="none">
+      <ellipse cx="42" cy="54" rx="46" ry="22" transform="rotate(-38 42 54)" fill="#A3B086" opacity="0.82"/>
+      <ellipse cx="96" cy="36" rx="40" ry="18" transform="rotate(-14 96 36)" fill="#B5C099" opacity="0.72"/>
+      <ellipse cx="24" cy="116" rx="44" ry="20" transform="rotate(-62 24 116)" fill="#8C9970" opacity="0.76"/>
+    </svg>
+    <svg class="scenic-leaves leaves-bottom-left" viewBox="0 0 240 240" fill="none">
+      <ellipse cx="38" cy="172" rx="56" ry="24" transform="rotate(-32 38 172)" fill="#97A479" opacity="0.78"/>
+      <ellipse cx="92" cy="204" rx="48" ry="20" transform="rotate(-12 92 204)" fill="#AEBA92" opacity="0.7"/>
+      <ellipse cx="18" cy="114" rx="42" ry="18" transform="rotate(-55 18 114)" fill="#7E8B62" opacity="0.65"/>
+    </svg>
+  </div>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="home-pill">🏠 กลับหน้า Home</a>
+    <span class="theme-pill-badge"><span class="theme-pill-dot"></span>EN22201 • 60 ข้อ</span>
+  </div>
+  <header>
+    <h1>EN22201 Extra English III — Full Practice Test</h1>
+    <p>แบบทดสอบชุดใหญ่ 60 ข้อ (Multiple Choice • Fill-in-the-Blank • Analysis • Sentence Writing)</p>
+    <p style="font-size: 0.85rem; margin-top: 0.3rem;">อิงเนื้อหาจากข้อสอบต้นฉบับ + เสริมการใช้ <strong>so / because / therefore</strong></p>
+    <div class="nav-pills">
+      <a href="#part1">Part I: Context & Pronoun (1–10)</a>
+      <a href="#part2">Part II: Reading Choice (11–20)</a>
+      <a href="#part3">Part III: Fill-in & Sequence (21–30)</a>
+      <a href="#part4">Part IV: Sentence Types (31–40)</a>
+      <a href="#part5">Part V: So / Because / Therefore (41–50)</a>
+      <a href="#part6">Part VI: Title Case & Proofreading (51–60)</a>
+    </div>
+  </header>
+
+  <div id="result-banner">
+    <h2 id="score-text">คะแนนของคุณ: 0 / 60</h2>
+    <p id="score-feedback"></p>
+  </div>
+
+  <form id="quiz-form">
+
+    <!-- PART 1 -->
+    <h2 class="section-title" id="part1">Part I: Context Clues & Pronoun Reference (Items 1–10)</h2>
+    <p class="section-desc">เลือกความหมายของคำที่ขีดเส้นใต้จากบริบท หรือระบุว่าสรรพนามอ้างถึงคำนามใด</p>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="บริบท 'we can not see' บอกใบ้ว่า magnify แปลว่า ขยายให้ดูใหญ่ขึ้น (cause to appear bigger)">
+      <div class="q-text">1. The telescope helps to <u>magnify</u> the stars in the sky that we can not see.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="A"> A. make more colourful</label>
+        <label class="option"><input type="radio" name="q1" value="B"> B. cause to appear bigger</label>
+        <label class="option"><input type="radio" name="q1" value="C"> C. make things smaller</label>
+        <label class="option"><input type="radio" name="q1" value="D"> D. destroy</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="'looked like twins' (ดูเหมือนฝาแฝด) บอกใบ้ว่า identical แปลว่า เหมือนกันทุกประการ (same)">
+      <div class="q-text">2. My friend and I wore <u>identical</u> dresses to school, so we looked like twins.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="A"> A. colourful</label>
+        <label class="option"><input type="radio" name="q2" value="B"> B. different</label>
+        <label class="option"><input type="radio" name="q2" value="C"> C. same</label>
+        <label class="option"><input type="radio" name="q2" value="D"> D. dark</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="'little sunlight found its way through' (แสงส่องผ่านได้น้อย) แปลว่าป่าหนาแน่น เต็มไปด้วยต้นไม้ (full of)">
+      <div class="q-text">3. The forest was so <u>dense</u> with trees that little sunlight found its way through the leaves.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="A"> A. emptied of</label>
+        <label class="option"><input type="radio" name="q3" value="B"> B. thin with</label>
+        <label class="option"><input type="radio" name="q3" value="C"> C. rotten with</label>
+        <label class="option"><input type="radio" name="q3" value="D"> D. full of</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="'causing death in a very short period of time' คือคำจำกัดความของ lethal แปลว่า ถึงแก่ชีวิต (deadly)">
+      <div class="q-text">4. Carbon monoxide can be <u>lethal</u>, causing death in a very short period of time.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="A"> A. deadly</label>
+        <label class="option"><input type="radio" name="q4" value="B"> B. unpleasant</label>
+        <label class="option"><input type="radio" name="q4" value="C"> C. healthy</label>
+        <label class="option"><input type="radio" name="q4" value="D"> D. useful</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="'which is why everyone trusts her' (ทำให้ทุกคนไว้ใจ) บอกว่า integrity แปลว่า ความซื่อสัตย์ (honesty)">
+      <div class="q-text">5. Kate's strongest character is her <u>integrity</u>, which is why everyone trusts her.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="A"> A. power</label>
+        <label class="option"><input type="radio" name="q5" value="B"> B. stubbornness</label>
+        <label class="option"><input type="radio" name="q5" value="C"> C. honesty</label>
+        <label class="option"><input type="radio" name="q5" value="D"> D. laziness</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="เส้นตรงจากขั้วโลกเหนือถึงขั้วโลกใต้ยาว 7,900 ไมล์ คือเส้นผ่านศูนย์กลาง (distance through)">
+      <div class="q-text">6. The <u>diameter</u> of the earth from the North Pole to the South Pole is a straight line 7,900 miles long.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="A"> A. distance through</label>
+        <label class="option"><input type="radio" name="q6" value="B"> B. rotation of</label>
+        <label class="option"><input type="radio" name="q6" value="C"> C. total area of</label>
+        <label class="option"><input type="radio" name="q6" value="D"> D. circle around</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <strong>Read for Items 7–8:</strong><br>
+      For her summer holiday, Samira has chosen a vacation in Italy. Paula, a friend, has decided to go with her. Learning to cook Italian food is something that interests <strong>(7) them</strong>. <strong>(8) It</strong> is going to be a cooking vacation.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="them เป็นสรรพนามกรรมพหูพจน์ อ้างถึงทั้ง Paula และ Samira">
+      <div class="q-text">7. The pronoun "them" refers to _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="A"> A. Paula</label>
+        <label class="option"><input type="radio" name="q7" value="B"> B. the countries</label>
+        <label class="option"><input type="radio" name="q7" value="C"> C. Paula and Samira</label>
+        <label class="option"><input type="radio" name="q7" value="D"> D. the vacation</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="It ในประโยคนี้หมายถึง 'the vacation' เพราะขยายความว่า 'is going to be a cooking vacation'">
+      <div class="q-text">8. The pronoun "It" refers to _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="A"> A. Italian food</label>
+        <label class="option"><input type="radio" name="q8" value="B"> B. the vacation</label>
+        <label class="option"><input type="radio" name="q8" value="C"> C. cooking</label>
+        <label class="option"><input type="radio" name="q8" value="D"> D. Italy</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <strong>Read for Items 9–10:</strong><br>
+      A verdict is expected in the case of Niels Hoegel, a former nurse charged with 100 counts of murder on allegations <strong>(9) he</strong> killed patients by putting them into cardiac arrest because he liked the feeling of resuscitating <strong>(10) them</strong>.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="he เป็นสรรพนามเอกพจน์เพศชาย อ้างถึงผู้ต้องหาคือ Niels Hoegel">
+      <div class="q-text">9. The pronoun "he" refers to _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="A"> A. the verdict</label>
+        <label class="option"><input type="radio" name="q9" value="B"> B. Niels Hoegel</label>
+        <label class="option"><input type="radio" name="q9" value="C"> C. the patient</label>
+        <label class="option"><input type="radio" name="q9" value="D"> D. the police</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="resuscitating them (การกู้ชีพพวกเขา) อ้างถึง 'the patients' (ผู้ป่วย)">
+      <div class="q-text">10. The pronoun "them" refers to _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="A"> A. the murderers</label>
+        <label class="option"><input type="radio" name="q10" value="B"> B. the patients</label>
+        <label class="option"><input type="radio" name="q10" value="C"> C. the verdicts</label>
+        <label class="option"><input type="radio" name="q10" value="D"> D. the nurses</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 2 -->
+    <h2 class="section-title" id="part2">Part II: Reading Comprehension & Analysis (Items 11–20)</h2>
+    <p class="section-desc">อ่านบทความจากข้อสอบต้นฉบับและบทความวิเคราะห์เพิ่มเติม แล้วเลือกคำตอบที่ถูกต้องที่สุด</p>
+
+    <div class="passage-box">
+      <h3>Text 1: Moving to Another Country</h3>
+      Moving to another country can be a very difficult experience. There are many changes in location, traditions, and climate. Usually, the person is not used to different food, sometimes strange customs, and, of course, a new language.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="ประโยคแรกบอกใจความสำคัญว่าการย้ายประเทศเป็นเรื่องยาก (challenging/difficult) รายละเอียดที่ตามมาเป็นตัวอย่างความเปลี่ยนแปลง">
+      <div class="q-text">11. What is the main idea of Text 1?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="A"> A. Traditions are very confusing.</label>
+        <label class="option"><input type="radio" name="q11" value="B"> B. Eating unique food is really great.</label>
+        <label class="option"><input type="radio" name="q11" value="C"> C. It is difficult to adjust to a new climate.</label>
+        <label class="option"><input type="radio" name="q11" value="D"> D. Adapting to new countries is challenging.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <h3>Text 2: Fire Ants</h3>
+      (1) Fire ants are painful and destructive pests. (2) They earned their name because of their venom, which they inject using a wasp-like stinger. (3) This venom causes a burning sensation and leaves tiny, itchy pustules on the skin. (4) Fire ants will swarm over anyone or anything that disturbs their nests. (5) In addition to causing pain, they damage many crops by eating plants and by protecting other insects that harm crops.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="บทความทั้งหมดพูดถึงลักษณะและอันตรายของ Fire ants (มดคันไฟ)">
+      <div class="q-text">12. What is the topic of Text 2?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="A"> A. Ant bites</label>
+        <label class="option"><input type="radio" name="q12" value="B"> B. Fire ants</label>
+        <label class="option"><input type="radio" name="q12" value="C"> C. Farming</label>
+        <label class="option"><input type="radio" name="q12" value="D"> D. Pests</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ประโยคที่ (1) เป็น Topic Sentence ที่สรุปว่ามดคันไฟเป็นแมลงศัตรูพืชที่สร้างความเจ็บปวดและทำลายล้าง">
+      <div class="q-text">13. Which sentence expresses the main idea of Text 2?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="A"> A. Sentence 1</label>
+        <label class="option"><input type="radio" name="q13" value="B"> B. Sentence 2</label>
+        <label class="option"><input type="radio" name="q13" value="C"> C. Sentence 4</label>
+        <label class="option"><input type="radio" name="q13" value="D"> D. Sentence 5</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="คำว่า 'which' อยู่ติดหลัง 'their venom' (พิษของพวกมัน) จึงอ้างถึงพิษของมด">
+      <div class="q-text">14. The pronoun "which" in sentence (2) refers to _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q14" value="A"> A. a fire ant</label>
+        <label class="option"><input type="radio" name="q14" value="B"> B. the ant's venom</label>
+        <label class="option"><input type="radio" name="q14" value="C"> C. the skin</label>
+        <label class="option"><input type="radio" name="q14" value="D"> D. a wasp</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <h3>Text 3: Recycling Paper (Excerpt)</h3>
+      Recycling ensures the water is polluted 35 percent less and the air is polluted 74 percent less than they would be. ... Getting the ink out of the paper fiber is the fourth and most important process. This is called the deinking process. The paper is washed with soapy water. At this point, the paper is wet and <u>mushy</u>. ... After a piece of wood pulp paper is recycled 4–5 times, the individual fibres in the paper become too weak. The recycled paper cannot be made into new paper products.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="mushy หลังจากแช่น้ำสบู่จนเปียกชุ่ม แปลว่า อ่อนนุ่มและเละเป็นเยื่อ (soft and pulpy)">
+      <div class="q-text">15. The word "mushy" means _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q15" value="A"> A. rough and hard</label>
+        <label class="option"><input type="radio" name="q15" value="B"> B. clean and pure</label>
+        <label class="option"><input type="radio" name="q15" value="C"> C. soft and pulpy</label>
+        <label class="option"><input type="radio" name="q15" value="D"> D. dirty and heavy</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="บทความระบุว่ารีไซเคิลได้ 4–5 ครั้งก่อนเส้นใยจะอ่อนแอเกินไป ไม่ใช่แค่ครั้งเดียว (only once)">
+      <div class="q-text">16. Which of the following is FALSE according to Text 3?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="A"> A. Deinking means removing ink from paper fiber.</label>
+        <label class="option"><input type="radio" name="q16" value="B"> B. Wood pulp paper can only be recycled once.</label>
+        <label class="option"><input type="radio" name="q16" value="C"> C. Recycling reduces air pollution by 74 percent.</label>
+        <label class="option"><input type="radio" name="q16" value="D"> D. The paper is washed with soapy water during deinking.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <h3>Text 4: Children's Day in Japan</h3>
+      Every year on May 5, people in Japan celebrate Children's Day. Probably began as a festival for boys around A.D. 600, people flew flags shaped like a carp (a symbol of strength and health). However, in 1948, the Japanese government changed the festival so that it celebrated both boys and girls. They eat rice cakes wrapped in oak leaves and take hot baths in water with iris leaves.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="ในบทความระบุว่า 'in 1948, the Japanese government changed the festival so that it celebrated both boys and girls'">
+      <div class="q-text">17. What changed about Children's Day in 1948?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q17" value="A"> A. Boys could celebrate, but girls could not.</label>
+        <label class="option"><input type="radio" name="q17" value="B"> B. People started flying carp flags for the first time.</label>
+        <label class="option"><input type="radio" name="q17" value="C"> C. It celebrated girls as well as boys.</label>
+        <label class="option"><input type="radio" name="q17" value="D"> D. The festival was moved from May 5 to June 5.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ในบทความระบุว่า 'rice cakes wrapped in oak leaves' (ใบโอ๊ก) ไม่ใช่ใบไอริส (iris leaves ใช้ใส่น้ำอาบ)">
+      <div class="q-text">18. What do people in Japan NOT do on Children's Day?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18" value="A"> A. Wrap rice cakes in iris leaves</label>
+        <label class="option"><input type="radio" name="q18" value="B"> B. Fly carp flags</label>
+        <label class="option"><input type="radio" name="q18" value="C"> C. Eat special treats</label>
+        <label class="option"><input type="radio" name="q18" value="D"> D. Take hot baths with iris leaves</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <h3>Text 5: Rosa Parks (Analysis)</h3>
+      Rosa Parks worked hard as a seamstress in the early 1960s. One day, she refused to give up her seat on a bus in Montgomery, Alabama. She was arrested, and the way she was treated garnered national attention. Some people say her refusal <u>launched</u> the civil rights movement.
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="'launched the civil rights movement' แปลว่า จุดประกายหรือทำให้เริ่มต้นขึ้น (caused to start)">
+      <div class="q-text">19. The word "launched" probably means _______.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q19" value="A"> A. worked as</label>
+        <label class="option"><input type="radio" name="q19" value="B"> B. was in jail</label>
+        <label class="option"><input type="radio" name="q19" value="C"> C. was treated</label>
+        <label class="option"><input type="radio" name="q19" value="D"> D. caused to start</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="บทความระบุว่าคนผิวดำถูกบังคับให้นั่งท้ายรถเมล์ จึงอนุมานได้ว่าไม่สามารถเลือกที่นั่งได้อย่างอิสระ (could not be seated freely)">
+      <div class="q-text">20. Based on Text 5, what can we infer about life in Montgomery in the early 1960s? <span class="q-badge">Analysis</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q20" value="A"> A. Everyone could sit anywhere they wanted on public buses.</label>
+        <label class="option"><input type="radio" name="q20" value="B"> B. Bus drivers were usually arrested for complaining.</label>
+        <label class="option"><input type="radio" name="q20" value="C"> C. African Americans could not sit freely on the bus.</label>
+        <label class="option"><input type="radio" name="q20" value="D"> D. Seamstresses were the highest-paid workers.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <h2 class="section-title" id="part3">Part III: Fill-in-the-Blank & Sequencing (Items 21–30)</h2>
+    <p class="section-desc">เติมคำศัพท์จากบทความ Types of Deserts (ข้อ 21–25) และเรียงลำดับขั้นตอนจาก Text 6: Recycling Paper (ข้อ 26–30)</p>
+
+    <div class="passage-box">
+      <h3>Types of Deserts (Summary Cloze)</h3>
+      Deserts receive less than 250 mm of <strong>rainfall</strong> each year. <strong>Semiarid</strong> deserts have more <strong>moderate</strong> temperatures. Many plants in semiarid deserts have <strong>shiny</strong> leaves to conserve heat. <strong>Coastal</strong> deserts lie along the coast, and cold deserts like the Antarctic and Arctic Deserts have a lot of <strong>snowfall</strong>.
+    </div>
+
+    <div class="word-bank">
+      <strong>Word Bank (Items 21–25):</strong> &nbsp; <code>rainfall</code> &nbsp;|&nbsp; <code>moderate</code> &nbsp;|&nbsp; <code>shiny</code> &nbsp;|&nbsp; <code>Coastal</code> &nbsp;|&nbsp; <code>snowfall</code>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="rainfall" data-exp="ปริมาณน้ำฝน (rainfall) น้อยกว่า 250 มม. ต่อปี">
+      <div class="q-text">21. Most deserts are very dry because they receive less than 250 mm of <input type="text" class="inline-input" name="q21" placeholder="เติมคำศัพท์"> each year.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="moderate" data-exp="ทะเลทรายกึ่งแห้งแล้งมีอุณหภูมิปานกลาง (moderate)">
+      <div class="q-text">22. Semiarid deserts have more <input type="text" class="inline-input" name="q22" placeholder="เติมคำศัพท์"> temperatures.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="shiny" data-exp="ใบมันวาว (shiny leaves) ช่วยกักเก็บพลังงานในช่วงเย็น">
+      <div class="q-text">23. Many plants in semiarid deserts have <input type="text" class="inline-input" name="q23" placeholder="เติมคำศัพท์"> leaves to conserve heat.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="Coastal" data-exp="ทะเลทรายชายฝั่ง (Coastal deserts) อยู่ติดชายฝั่งทะเลและอากาศเย็นกว่า">
+      <div class="q-text">24. <input type="text" class="inline-input" name="q24" placeholder="เติมคำศัพท์"> deserts are much cooler than hot and dry deserts.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="snowfall" data-exp="ทะเลทรายหนาวเย็นมีหิมะตก (snowfall) เป็นจำนวนมาก">
+      <div class="q-text">25. Cold deserts like the Antarctic and Arctic Deserts have a lot of <input type="text" class="inline-input" name="q25" placeholder="เติมคำศัพท์">.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="passage-box">
+      <strong>Sequencing (Items 26–30):</strong> พิมพ์ตัวอักษร <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, หรือ <code>E</code> เพื่อเรียงขั้นตอนการรีไซเคิลกระดาษ (ต่อจาก Step 1: Different kinds of paper are thrown out.)<br><br>
+      <strong>A.</strong> The wet paper is put into a vast holding tank, and different materials are added.<br>
+      <strong>B.</strong> All the ink is removed through a chemical/mechanical process (washed with soapy water).<br>
+      <strong>C.</strong> Recycling trucks collect and take waste paper to a recycling plant.<br>
+      <strong>D.</strong> The paper is spread onto large flat sheets.<br>
+      <strong>E.</strong> Various types of paper are sorted by grade.
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="C" data-exp="Step 2: รถขยะรีไซเคิลมารับกระดาษไปส่งโรงงาน (C)">
+      <div class="q-text">26. Step 2 (ต่อจากทิ้งกระดาษ): ใส่ตัวอักษร <input type="text" class="inline-input" name="q26" maxlength="1" style="width:60px; min-width:60px; text-align:center;" placeholder="A-E"></div>
+      <div class="explanation"></div>
+    </div>
+    <div class="question-card" data-type="fill" data-answer="E" data-exp="Step 3: คัดแยกกระดาษตามเกรด (E)">
+      <div class="q-text">27. Step 3: ใส่ตัวอักษร <input type="text" class="inline-input" name="q27" maxlength="1" style="width:60px; min-width:60px; text-align:center;" placeholder="A-E"></div>
+      <div class="explanation"></div>
+    </div>
+    <div class="question-card" data-type="fill" data-answer="B" data-exp="Step 4: กำจัดหมึกด้วยกระบวนการเคมีและน้ำสบู่ (B)">
+      <div class="q-text">28. Step 4: ใส่ตัวอักษร <input type="text" class="inline-input" name="q28" maxlength="1" style="width:60px; min-width:60px; text-align:center;" placeholder="A-E"></div>
+      <div class="explanation"></div>
+    </div>
+    <div class="question-card" data-type="fill" data-answer="A" data-exp="Step 5: ใส่กระดาษเปียกลงถังขนาดใหญ่และเติมส่วนผสม (A)">
+      <div class="q-text">29. Step 5: ใส่ตัวอักษร <input type="text" class="inline-input" name="q29" maxlength="1" style="width:60px; min-width:60px; text-align:center;" placeholder="A-E"></div>
+      <div class="explanation"></div>
+    </div>
+    <div class="question-card" data-type="fill" data-answer="D" data-exp="Step 6: แผ่กระดาษลงบนแผ่นเรียบขนาดใหญ่ก่อนเข้าสู่ขั้นตอนการอบแห้ง (D)">
+      <div class="q-text">30. Step 6 (ก่อนเข้า Step 7 Drying stage): ใส่ตัวอักษร <input type="text" class="inline-input" name="q30" maxlength="1" style="width:60px; min-width:60px; text-align:center;" placeholder="A-E"></div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 4 -->
+    <h2 class="section-title" id="part4">Part IV: Sentence Types Analysis (Items 31–40)</h2>
+    <p class="section-desc">ระบุชนิดของประโยค: <strong>SP</strong> (Simple), <strong>CP</strong> (Compound), <strong>CX</strong> (Complex), หรือ <strong>X</strong> (Fragment / ไม่ใช่ประโยคสมบูรณ์)</p>
+
+    <div class="question-card" data-type="mcq" data-answer="CP" data-exp="เชื่อมประโยคสมบูรณ์ 2 ประโยคด้วย ', for' (FANBOYS) = Compound (CP)">
+      <div class="q-text">31. She was really exhausted, for she had been working all day.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q31" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q31" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q31" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q31" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="X" data-exp="มีแต่อนุประโยคขึ้นต้นด้วย Because ไม่มีประโยคหลัก = Fragment (X)">
+      <div class="q-text">32. Because she had been working all day.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q32" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q32" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q32" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q32" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="CX" data-exp="'as' ในที่นี้แปลว่าเพราะว่า (subordinating conjunction) เชื่อมประโยคหลักกับอนุประโยค = Complex (CX)">
+      <div class="q-text">33. She was really exhausted as she had been working all day.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q33" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q33" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q33" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q33" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="SP" data-exp="มีประโยคเดียว (1 Independent Clause) = Simple (SP)">
+      <div class="q-text">34. The deaf often use sign language to communicate with each other.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q34" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q34" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q34" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q34" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="CX" data-exp="มี 'Even though' นำหน้าอนุประโยค + ประโยคหลัก = Complex (CX)">
+      <div class="q-text">35. Even though she was nervous, she gave a great presentation.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q35" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q35" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q35" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q35" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="SP" data-exp="มีประธานและกริยาชุดเดียว = Simple (SP)">
+      <div class="q-text">36. An adult human generally has 206 bones.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q36" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q36" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q36" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q36" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="X" data-exp="ขึ้นต้นด้วย Although แล้วจบประโยคเลย ไม่มี Main Clause = Fragment (X)">
+      <div class="q-text">37. Although this condominium is really cheap.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q37" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q37" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q37" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q37" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="CX" data-exp="มี If-clause (ประโยคย่อย) + Main Clause = Complex (CX)">
+      <div class="q-text">38. If I were a millionaire, I would donate a million dollars a month.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q38" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q38" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q38" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q38" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="CP" data-exp="เชื่อมด้วย ', nor' ซึ่งเป็นคำสันธาน FANBOYS = Compound (CP)">
+      <div class="q-text">39. It is not a bee, nor is it a wasp.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q39" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q39" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q39" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q39" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="CX" data-exp="มี 'as soon as' เชื่อมอนุประโยคเวลาเข้ากับประโยคหลัก = Complex (CX)">
+      <div class="q-text">40. Both of my parrots flew as soon as the cage was opened.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q40" value="SP"> SP</label>
+        <label class="option"><input type="radio" name="q40" value="CP"> CP</label>
+        <label class="option"><input type="radio" name="q40" value="CX"> CX</label>
+        <label class="option"><input type="radio" name="q40" value="X"> X</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 5 -->
+    <h2 class="section-title" id="part5">Part V: Using <code>so</code>, <code>because</code>, and <code>therefore</code> (Items 41–50)</h2>
+
+    <div class="summary-box">
+      <strong>สรุปหลักการใช้และเครื่องหมายวรรคตอน:</strong>
+      <ul>
+        <li><strong>because</strong> (เพราะว่า - บอกเหตุ): <code>Effect + because + Cause.</code> หรือ <code>Because + Cause, + Effect.</code></li>
+        <li><strong>so</strong> (ดังนั้น - บอกผล, อยู่ใน FANBOYS): <code>Cause, so + Effect.</code> (มี comma หน้า so)</li>
+        <li><strong>therefore</strong> (ดังนั้น - บอกผล, เป็น Conjunctive Adverb): <code>Cause; therefore, + Effect.</code> หรือ <code>Cause. Therefore, + Effect.</code></li>
+      </ul>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="because" data-exp="ประโยคหลังเป็นสาเหตุ (he studied hard every night) จึงใช้ because">
+      <div class="q-text">41. Mark passed the exam with high marks <input type="text" class="inline-input" name="q41" placeholder="so / because / therefore"> he studied hard every night.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="so" data-exp="มีเครื่องหมาย comma (,) ด้านหน้า และประโยคหลังเป็นผลลัพธ์ จึงใช้ so">
+      <div class="q-text">42. The weather was freezing, <input type="text" class="inline-input" name="q42" placeholder="so / because / therefore"> we decided to stay indoors.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="therefore" data-exp="มีเครื่องหมาย semicolon (;) ด้านหน้า และ comma (,) ด้านหลัง จึงต้องใช้ therefore">
+      <div class="q-text">43. The main road was closed due to construction; <input type="text" class="inline-input" name="q43" placeholder="so / because / therefore">, we took a detour.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="Therefore" data-exp="ขึ้นต้นประโยคใหม่หลังจุด full stop (.) และตามด้วย comma (,) จึงใช้ Therefore (ตัว T ใหญ่)">
+      <div class="q-text">44. Plastic takes hundreds of years to decompose. <input type="text" class="inline-input" name="q44" placeholder="So / Because / Therefore">, we should reduce single-use plastic.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="because" data-exp="ประโยคหลังเป็นเหตุผลที่ต้องปิดหน้าต่าง (it started to rain) จึงใช้ because">
+      <div class="q-text">45. Please close all the windows <input type="text" class="inline-input" name="q45" placeholder="so / because / therefore"> it has started to rain heavily.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="การใช้ therefore ที่ถูกต้องต้องมี ';' หรือ '.' คั่นประโยคหน้า และมี ',' หลัง therefore เสมอ">
+      <div class="q-text">46. Which sentence uses "therefore" with CORRECT punctuation?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q46" value="A"> A. She forgot her umbrella, therefore she got wet.</label>
+        <label class="option"><input type="radio" name="q46" value="B"> B. She forgot her umbrella therefore, she got wet.</label>
+        <label class="option"><input type="radio" name="q46" value="C"> C. She forgot her umbrella; therefore, she got wet.</label>
+        <label class="option"><input type="radio" name="q46" value="D"> D. She forgot her umbrella. Therefore she got wet.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="การใช้ because กลางประโยคไม่ต้องใส่ comma คั่นระหว่างประโยคหลักกับ because และห้ามตัดจบด้วยจุดก่อน because">
+      <div class="q-text">47. Which sentence uses "because" correctly?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q47" value="A"> A. We cannot go to the mall because our car broke down.</label>
+        <label class="option"><input type="radio" name="q47" value="B"> B. We cannot go to the mall. Because our car broke down.</label>
+        <label class="option"><input type="radio" name="q47" value="C"> C. We cannot go to the mall because. Our car broke down.</label>
+        <label class="option"><input type="radio" name="q47" value="D"> D. We cannot go to the mall because, our car broke down.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="ใช้ ', so' เพื่อเชื่อมเหตุและผล (มี comma หน้า so และไม่ใส่ comma หลัง so)">
+      <div class="q-text">48. Combine the sentences using <strong>so</strong>: "I was tired. I went to bed early."</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q48" value="A"> A. I was tired so, I went to bed early.</label>
+        <label class="option"><input type="radio" name="q48" value="B"> B. I was tired, so I went to bed early.</label>
+        <label class="option"><input type="radio" name="q48" value="C"> C. I went to bed early, so I was tired.</label>
+        <label class="option"><input type="radio" name="q48" value="D"> D. I was tired. So, I went to bed early.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="write" data-sample="The bus was late, so I missed my first class." data-exp="ตัวอย่างคำตอบ: The bus was late, so I missed my first class. (ตรวจว่ามี ', so' คั่นระหว่างเหตุและผลอย่างถูกต้อง)">
+      <div class="q-text">49. <span class="q-badge">Writing</span> เชื่อมสองประโยคนี้ให้เป็น 1 ประโยคโดยใช้คำว่า <strong>so</strong>: "The bus was late. I missed my first class."</div>
+      <textarea name="q49" rows="2" placeholder="พิมพ์ประโยคของคุณที่นี่..."></textarea>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="write" data-sample="The match was cancelled; therefore, the players went home. (หรือ . Therefore, )" data-exp="ตัวอย่างคำตอบ: The match was cancelled; therefore, the players went home. หรือ The match was cancelled. Therefore, the players went home.">
+      <div class="q-text">50. <span class="q-badge">Writing</span> เชื่อมสองประโยคนี้โดยใช้คำว่า <strong>therefore</strong> พร้อมเครื่องหมายวรรคตอนที่ถูกต้อง: "The match was cancelled. The players went home."</div>
+      <textarea name="q50" rows="2" placeholder="พิมพ์ประโยคของคุณที่นี่..."></textarea>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 6 -->
+    <h2 class="section-title" id="part6">Part VI: Capitalisation, Punctuation & Title Case (Items 51–60)</h2>
+    <p class="section-desc">เลือกประโยคที่เขียนถูกต้องตามกฎ Title Case หรือพิมพ์แก้ไขประโยคให้ถูกต้อง (Items 56–60)</p>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="คำสำคัญขึ้นต้นตัวใหญ่ คำบุพบท/คำนำหน้านามสั้นๆ (of, the) ใช้ตัวเล็ก">
+      <div class="q-text">51. Choose the correctly capitalised title:</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q51" value="A"> A. The Importance of Being Honest</label>
+        <label class="option"><input type="radio" name="q51" value="B"> B. The Importance Of Being Honest</label>
+        <label class="option"><input type="radio" name="q51" value="C"> C. the importance of being honest</label>
+        <label class="option"><input type="radio" name="q51" value="D"> D. The importance of being Honest</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="หลังเครื่องหมาย ':' คำแรกต้องเป็นตัวพิมพ์ใหญ่ (A) และ 'of' เป็นบุพบทสั้นๆ ใช้ตัวเล็ก">
+      <div class="q-text">52. Choose the correctly capitalised title:</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q52" value="A"> A. Sapiens: a Brief History of Humankind</label>
+        <label class="option"><input type="radio" name="q52" value="B"> B. Sapiens: A Brief History of Humankind</label>
+        <label class="option"><input type="radio" name="q52" value="C"> C. Sapiens: A Brief History Of Humankind</label>
+        <label class="option"><input type="radio" name="q52" value="D"> D. sapiens: a brief history of humankind</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="'and', 'the', 'of' ใช้ตัวพิมพ์เล็ก ส่วนคำหลักและคำแรก/คำสุดท้ายใช้ตัวพิมพ์ใหญ่">
+      <div class="q-text">53. Choose the correctly capitalised title:</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q53" value="A"> A. Indiana Jones And The Kingdom Of The Crystal Skull</label>
+        <label class="option"><input type="radio" name="q53" value="B"> B. indiana jones and the kingdom of the crystal skull</label>
+        <label class="option"><input type="radio" name="q53" value="C"> C. Indiana Jones and The Kingdom of The Crystal Skull</label>
+        <label class="option"><input type="radio" name="q53" value="D"> D. Indiana Jones and the Kingdom of the Crystal Skull</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="เมื่อมี 2 ประโยคสมบูรณ์ ต้องแยกด้วยจุด (.) หรือใช้ ', yet' — ในข้อ C ใช้ ', yet' เชื่อมถูกต้องตามหลัก">
+      <div class="q-text">54. Which sentence is correctly written?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q54" value="A"> A. There are five cars, yet. None of them are working.</label>
+        <label class="option"><input type="radio" name="q54" value="B"> B. There are five cars yet, none of them are working.</label>
+        <label class="option"><input type="radio" name="q54" value="C"> C. There are five cars, yet none of them are working.</label>
+        <label class="option"><input type="radio" name="q54" value="D"> D. She loves to read books, she also enjoys writing stories.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="การใช้เครื่องหมาย comma คั่นรายการสิ่งของ 3 อย่างขึ้นไปอย่างถูกต้อง (Oxford comma)">
+      <div class="q-text">55. Which sentence is correctly written?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q55" value="A"> A. I need to buy bread, eggs, and milk.</label>
+        <label class="option"><input type="radio" name="q55" value="B"> B. I need to buy, bread, eggs and milk.</label>
+        <label class="option"><input type="radio" name="q55" value="C"> C. I need, to buy bread, eggs and milk.</label>
+        <label class="option"><input type="radio" name="q55" value="D"> D. I need to buy bread eggs and milk.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="Asia" data-exp="ชื่อทวีป (Asia) เป็นชื่อเฉพาะ ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่ A">
+      <div class="q-text">56. <span class="q-badge">Proofreading</span> แก้ไขคำที่ผิด 1 คำ: "In asia, snakes can be an appetizer." → คำที่แก้ถูกต้องคือ <input type="text" class="inline-input" name="q56" placeholder="พิมพ์คำที่แก้"></div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="Philippines" data-exp="ชื่อประเทศ (Philippines) เป็นชื่อเฉพาะ ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่ P">
+      <div class="q-text">57. <span class="q-badge">Proofreading</span> แก้ไขคำที่ผิด 1 คำ: "Because she stayed in the philippines, she speaks Tagalog." → คำที่แก้ถูกต้องคือ <input type="text" class="inline-input" name="q57" placeholder="พิมพ์คำที่แก้"></div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="so" data-exp="หลังเครื่องหมาย comma (,) คำสันธาน 'so' ต้องเป็นตัวพิมพ์เล็ก ไม่ใช่ So">
+      <div class="q-text">58. <span class="q-badge">Proofreading</span> แก้ไขคำที่ผิด 1 คำ: "You had better dial me tomorrow, So you can give me an answer." → คำที่แก้ถูกต้องคือ <input type="text" class="inline-input" name="q58" placeholder="พิมพ์คำที่แก้"></div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="write" data-sample="What a surprise! The package arrived earlier than I thought." data-exp="คำตอบที่ถูกต้อง: What a surprise! The package arrived earlier than I thought. (เปลี่ยน '?' เป็น '!') ">
+      <div class="q-text">59. <span class="q-badge">Proofreading</span> พิมพ์ประโยคนี้ใหม่โดยแก้เครื่องหมายวรรคตอนที่ผิด 1 จุด: "What a surprise? The package arrived earlier than I thought."</div>
+      <input type="text" name="q59" placeholder="พิมพ์ประโยคที่แก้ไขแล้ว...">
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="write" data-sample="My estates are located in New York, London, Tokyo, and Sydney." data-exp="คำตอบที่ถูกต้อง: My estates are located in New York, London, Tokyo, and Sydney.">
+      <div class="q-text">60. <span class="q-badge">Writing</span> แก้ไขตัวพิมพ์ใหญ่และเติมเครื่องหมายวรรคตอนให้ถูกต้อง (comma 3 จุด + full stop 1 จุด): "my estates are located in new york london tokyo and sydney"</div>
+      <input type="text" name="q60" placeholder="พิมพ์ประโยคที่แก้ไขแล้ว...">
+      <div class="explanation"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="submit-btn" onclick="gradeQuiz()">ส่งคำตอบและตรวจคะแนน (60 ข้อ)</button>
+      <button type="button" id="reset-btn" onclick="resetQuiz()">ทำใหม่อีกครั้ง</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  function gradeQuiz() {
+    const cards = document.querySelectorAll('.question-card');
+    let autoScore = 0;
+    let autoTotal = 0;
+    let writingCount = 0;
+
+    cards.forEach((card, index) => {
+      const qNum = index + 1;
+      const type = card.getAttribute('data-type');
+      const expText = card.getAttribute('data-exp');
+      const expBox = card.querySelector('.explanation');
+
+      card.classList.remove('is-correct', 'is-incorrect', 'is-review');
+      expBox.style.display = 'block';
+
+      if (type === 'mcq') {
+        autoTotal++;
+        const selected = card.querySelector(`input[name="q${qNum}"]:checked`);
+        const correctAns = card.getAttribute('data-answer');
+        if (selected && selected.value === correctAns) {
+          autoScore++;
+          card.classList.add('is-correct');
+          expBox.innerHTML = `<strong style="color: #5E7042;">✓ ถูกต้อง!</strong> ${expText}`;
+        } else {
+          card.classList.add('is-incorrect');
+          const userAns = selected ? selected.value : 'ไม่ได้ตอบ';
+          expBox.innerHTML = `<strong style="color: #B95B4E;">✗ ผิด</strong> (เลือก: ${userAns} | เฉลย: <strong>${correctAns}</strong>) — ${expText}`;
+        }
+      } else if (type === 'fill') {
+        autoTotal++;
+        const input = card.querySelector(`input[name="q${qNum}"]`);
+        const userVal = input ? input.value.trim() : '';
+        const correctAns = card.getAttribute('data-answer');
+        // Check exact match for case-sensitive proofreading items (56-58), flexible for others
+        let isCorrect = false;
+        if (qNum >= 56 && qNum <= 58 || qNum === 44 || qNum === 24) {
+          isCorrect = (userVal === correctAns);
+        } else {
+          isCorrect = (userVal.toLowerCase() === correctAns.toLowerCase());
+        }
+
+        if (isCorrect) {
+          autoScore++;
+          card.classList.add('is-correct');
+          expBox.innerHTML = `<strong style="color: #5E7042;">✓ ถูกต้อง!</strong> ${expText}`;
+        } else {
+          card.classList.add('is-incorrect');
+          expBox.innerHTML = `<strong style="color: #B95B4E;">✗ ผิด</strong> (คำตอบของคุณ: ${userVal || 'ว่าง'} | เฉลย: <strong>${correctAns}</strong>) — ${expText}`;
+        }
+      } else if (type === 'write') {
+        writingCount++;
+        const sample = card.getAttribute('data-sample');
+        card.classList.add('is-review');
+        expBox.innerHTML = `<strong style="color: #B87D2F;">★ ตรวจคำตอบด้วยตนเอง (Writing):</strong><br>${expText}<br><span style="color:#7B6856;">แนวคำตอบ: ${sample}</span>`;
+      }
+    });
+
+    const banner = document.getElementById('result-banner');
+    const scoreText = document.getElementById('score-text');
+    const feedback = document.getElementById('score-feedback');
+
+    banner.style.display = 'block';
+    scoreText.textContent = `คะแนนอัตโนมัติ: ${autoScore} / ${autoTotal} (และข้อเขียนตรวจเองอีก ${writingCount} ข้อ)`;
+
+    const pct = (autoScore / autoTotal) * 100;
+    if (pct >= 85) {
+      feedback.textContent = 'ยอดเยี่ยมมาก! แม่นทั้งการอ่าน ไวยากรณ์ และการใช้เครื่องหมายวรรคตอนเลยครับ';
+      feedback.style.color = '#5E7042';
+    } else if (pct >= 65) {
+      feedback.textContent = 'ทำได้ดีครับ ลองดูคำอธิบายข้อที่ผิด โดยเฉพาะการใช้ so / because / therefore และ Title Case';
+      feedback.style.color = '#C57546';
+    } else {
+      feedback.textContent = 'แนะนำให้ทบทวนเฉลยทีละพาร์ท แล้วลองกดทำใหม่อีกครั้งนะครับ';
+      feedback.style.color = '#B95B4E';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    document.getElementById('quiz-form').reset();
+    document.getElementById('result-banner').style.display = 'none';
+    const cards = document.querySelectorAll('.question-card');
+    cards.forEach(card => {
+      card.classList.remove('is-correct', 'is-incorrect', 'is-review');
+      card.querySelector('.explanation').style.display = 'none';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

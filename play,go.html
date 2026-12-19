@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวเข้ม Play vs. Go vs. Do (Sports & Activities ม.2)</title>
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & THEME SYSTEM (DEFAULT: DARK MODE FOR IPAD / DESKTOP)
+           ========================================================================== */
+        :root {
+            --bg-body: #0b1120;
+            --bg-header: rgba(15, 23, 42, 0.92);
+            --bg-card: #1e293b;
+            --bg-sub: #0f172a;
+            --bg-input: #090e1a;
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --border-subtle: rgba(51, 65, 85, 0.6);
+
+            --cyan: #38bdf8;
+            --cyan-bg: rgba(56, 189, 248, 0.14);
+            --cyan-border: rgba(56, 189, 248, 0.35);
+
+            --amber: #fbbf24;
+            --amber-bg: rgba(251, 191, 36, 0.14);
+            --amber-border: rgba(251, 191, 36, 0.35);
+
+            --emerald: #34d399;
+            --emerald-bg: rgba(52, 211, 153, 0.15);
+            --emerald-border: rgba(52, 211, 153, 0.4);
+
+            --purple: #c084fc;
+            --purple-bg: rgba(192, 132, 252, 0.15);
+            --purple-border: rgba(192, 132, 252, 0.4);
+
+            --rose: #fb7185;
+            --rose-bg: rgba(251, 113, 133, 0.15);
+            --rose-border: rgba(251, 113, 133, 0.4);
+
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --font-th: "Sarabun", "Prompt", "Thonburi", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-en: "SF Pro Text", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+        }
+
+        /* LIGHT / PRINT A4 MODE */
+        body.light-mode {
+            --bg-body: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --bg-card: #ffffff;
+            --bg-sub: #f8fafc;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #1e293b;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --border-subtle: #e2e8f0;
+
+            --cyan: #0284c7;
+            --cyan-bg: #e0f2fe;
+            --cyan-border: #7dd3fc;
+
+            --amber: #b45309;
+            --amber-bg: #fef3c7;
+            --amber-border: #fcd34d;
+
+            --emerald: #047857;
+            --emerald-bg: #d1fae5;
+            --emerald-border: #6ee7b7;
+
+            --purple: #7e22ce;
+            --purple-bg: #f3e8ff;
+            --purple-border: #d8b4fe;
+
+            --rose: #be123c;
+            --rose-bg: #ffe4e6;
+            --rose-border: #fda4af;
+
+            --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        /* ==========================================================================
+           BASE & RESET STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-th);
+            line-height: 1.65;
+            padding-bottom: 60px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .en {
+            font-family: var(--font-en);
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==========================================================================
+           STICKY HEADER & NAVIGATION TABS
+           ========================================================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0 10px 0;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-group h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+        .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+        .badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+            user-select: none;
+        }
+
+        .btn:active { transform: scale(0.96); }
+        .btn-primary { background-color: #0284c7; color: #ffffff; }
+        .btn-primary:hover { background-color: #0369a1; }
+        .btn-emerald { background-color: #059669; color: #ffffff; }
+        .btn-emerald:hover { background-color: #047857; }
+        .btn-amber { background-color: #d97706; color: #ffffff; }
+        .btn-amber:hover { background-color: #b45309; }
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover { border-color: var(--cyan); }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            scrollbar-width: none;
+        }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            white-space: nowrap;
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover { color: var(--text-main); background: var(--bg-card); }
+        .tab-btn.active {
+            background-color: var(--cyan);
+            color: #082f49;
+            box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        body.light-mode .tab-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           LAYOUT CARDS, GRIDS & TYPOGRAPHY
+           ========================================================================== */
+        main { margin-top: 22px; }
+        .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+        .tab-panel.active { display: block; }
+        body.a4-expanded .tab-panel { display: block !important; margin-bottom: 28px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-title { font-size: 1.18rem; font-weight: 800; }
+
+        .sub-box {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px 16px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+        .vocab-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .v-pill {
+            font-family: var(--font-en);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; }
+        th, td { padding: 11px 14px; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--bg-sub); font-weight: 800; }
+        tr:last-child td { border-bottom: none; }
+
+        .txt-cyan { color: var(--cyan); font-weight: 700; }
+        .txt-amber { color: var(--amber); font-weight: 700; }
+        .txt-purple { color: var(--purple); font-weight: 700; }
+        .txt-emerald { color: var(--emerald); font-weight: 700; }
+        .txt-rose { color: var(--rose); font-weight: 700; }
+        .txt-muted { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* ==========================================================================
+           INTERACTIVE QUIZ ELEMENTS & SORTING GAME
+           ========================================================================== */
+        .quiz-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .score-pill {
+            padding: 6px 14px;
+            border-radius: 12px;
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .q-item {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .q-item.correct { border-color: var(--emerald); }
+        .q-item.wrong { border-color: var(--rose); }
+
+        .choice-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            margin: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .choice-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .choice-btn:hover { background: var(--cyan-bg); }
+        .choice-btn.selected { background: var(--cyan); color: #082f49; }
+        body.light-mode .choice-btn.selected { background: #0284c7; color: #ffffff; }
+
+        .blank-input {
+            font-family: var(--font-en);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 10px;
+            width: 165px;
+            margin: 3px 4px;
+            transition: border-color 0.2s ease;
+        }
+
+        .blank-input:focus { outline: none; border-color: var(--cyan); }
+        .blank-input.input-ok { border-color: var(--emerald); color: var(--emerald); }
+        .blank-input.input-err { border-color: var(--rose); color: var(--rose); }
+
+        /* Word Sorting Game */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 14px;
+            background: var(--bg-sub);
+            border: 1.5px dashed var(--border-color);
+            border-radius: 14px;
+            min-height: 64px;
+            margin-bottom: 18px;
+        }
+
+        .sort-chip {
+            font-family: var(--font-en);
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .sort-chip:hover { border-color: var(--cyan); transform: translateY(-1px); }
+        .sort-chip.active-chip {
+            background: var(--cyan);
+            color: #082f49;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px var(--cyan-bg);
+        }
+        .sort-chip.chip-ok { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+        .sort-chip.chip-err { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+
+        .bucket-card {
+            background: var(--bg-sub);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            min-height: 180px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .bucket-card:hover { border-color: var(--cyan); }
+        .bucket-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .feedback-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .fb-ok { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+        .fb-err { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Toast notification */
+        #toastMsg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0284c7;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        #toastMsg.show { opacity: 1; }
+
+        /* ==========================================================================
+           A4 PRINT STYLESHEET (@media print)
+           ========================================================================== */
+        @media print {
+            @page { size: A4 portrait; margin: 12mm; }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding-bottom: 0 !important;
+                font-size: 10.5pt !important;
+            }
+            header {
+                position: static !important;
+                background: #ffffff !important;
+                border-bottom: 2px solid #000000 !important;
+                padding: 0 0 10px 0 !important;
+            }
+            .no-print, .tabs-nav, .header-actions, .action-bar, #toastMsg { display: none !important; }
+            .tab-panel { display: block !important; margin-bottom: 18px !important; }
+            .print-page-break { page-break-before: always; break-before: page; }
+            .card, .sub-box, .q-item, .bucket-card, .word-bank {
+                background: #ffffff !important;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            th { background: #f1f5f9 !important; color: #000000 !important; }
+            .txt-cyan, .txt-amber, .txt-purple, .txt-emerald, .txt-rose {
+                color: #000000 !important;
+                text-decoration: underline;
+            }
+            .blank-input {
+                border: none !important;
+                border-bottom: 1.5px solid #000000 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #000000 !important;
+            }
+            .choice-group { border: 1px solid #64748b !important; background: #ffffff !important; }
+            .choice-btn, .v-pill, .sort-chip { color: #000000 !important; background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         STICKY HEADER & CONTROLS
+         ===================================================================== -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="title-group">
+                    <div class="badges">
+                        <span class="badge badge-cyan">English Vocabulary & Grammar • ม.2 (Grade 8)</span>
+                        <span class="badge badge-amber">Sports & Activities Collocations</span>
+                    </div>
+                    <h1>ติวเข้มการใช้ <span class="en txt-cyan">Play</span> vs. <span class="en txt-amber">Go</span> vs. <span class="en txt-purple">Do</span></h1>
+                </div>
+
+                <div class="header-actions no-print">
+                    <a href="index.html" class="btn btn-outline" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>กลับหน้า Home</span>
+                    </a>
+                    <button id="modeToggleBtn" class="btn btn-outline" onclick="togglePrintA4Mode()">
+                        <span>🖨️</span>
+                        <span id="modeToggleText">โหมดพิมพ์ A4 / Light Mode</span>
+                    </button>
+                    <button class="btn btn-emerald" onclick="downloadStandaloneHTML()">
+                        <span>⬇️</span>
+                        <span>ดาวน์โหลดไฟล์ .html</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs-nav no-print" role="tablist">
+                <button class="tab-btn active" id="tabBtn-1" onclick="openTab(1)">1. คู่มือสรุปเนื้อหา & ข้อควรระวัง</button>
+                <button class="tab-btn" id="tabBtn-2" onclick="openTab(2)">2. ชุดที่ 1: เลือกคำตอบ (12 ข้อ)</button>
+                <button class="tab-btn" id="tabBtn-3" onclick="openTab(3)">3. ชุดที่ 2: เติมคำและผัน Tense (10 ข้อ)</button>
+                <button class="tab-btn" id="tabBtn-4" onclick="openTab(4)">4. ชุดที่ 3: เกมจัดหมวดหมู่คำศัพท์ (15 คำ)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================================
+             TAB 1: COMPLETE STUDY GUIDE
+             ===================================================================== -->
+        <section id="tabPanel-1" class="tab-panel active">
+            
+            <!-- 1. Core Concept -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <h2 class="section-title">ทำไมภาษาอังกฤษต้องแยก <span class="en">Play / Go / Do</span> ?</h2>
+                </div>
+                <p style="font-size: 0.96rem; color: var(--text-secondary);">
+                    ในภาษาไทยเรามักใช้คำว่า <strong>"เล่น"</strong> นำหน้ากีฬาและกิจกรรมทุกอย่าง (เช่น <em>เล่นฟุตบอล, เล่นว่ายน้ำ, เล่นโยคะ</em>) แต่ในภาษาอังกฤษจัดเป็นเรื่อง <strong>Collocations (คำที่ใช้คู่กัน)</strong> ซึ่งบังคับเลือกใช้กริยา 3 ตัวนี้ให้ตรงตามลักษณะของกีฬานั้น ๆ ครับ
+                </p>
+
+                <div class="grid-3" style="margin-top: 16px;">
+                    <!-- PLAY -->
+                    <div class="sub-box" style="border-top: 3px solid var(--cyan);">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-cyan" style="font-size: 1.4rem; font-weight: 800;">PLAY</span>
+                            <!-- Basketball SVG -->
+                            <svg width="36" height="36" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="14" fill="#fb923c" stroke="#38bdf8" stroke-width="2"/>
+                                <path d="M5 18 H31 M18 5 V31 M8 8 Q18 18 8 28 M28 8 Q18 18 28 28" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 8px;"><strong>หลักการใช้:</strong> กีฬาที่เล่นเป็นทีม กีฬาที่ใช้ลูกบอล/ลูกกลม ๆ หรือเกมที่มีการแข่งขันแพ้-ชนะ</p>
+                        <div class="vocab-pills">
+                            <span class="v-pill">basketball</span>
+                            <span class="v-pill">football</span>
+                            <span class="v-pill">badminton</span>
+                            <span class="v-pill">tennis</span>
+                            <span class="v-pill">golf</span>
+                            <span class="v-pill">volleyball</span>
+                            <span class="v-pill">table tennis</span>
+                            <span class="v-pill">chess</span>
+                            <span class="v-pill">board games</span>
+                        </div>
+                    </div>
+
+                    <!-- GO -->
+                    <div class="sub-box" style="border-top: 3px solid var(--amber);">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-amber" style="font-size: 1.4rem; font-weight: 800;">GO</span>
+                            <!-- Swimmer SVG -->
+                            <svg width="36" height="36" viewBox="0 0 36 36">
+                                <circle cx="24" cy="11" r="4" fill="#fbbf24"/>
+                                <path d="M8 20 Q16 14 22 18 L28 15" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M4 26 Q10 23 16 26 T28 26 T34 26" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M4 31 Q10 28 16 31 T28 31 T34 31" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 8px;"><strong>หลักการใช้:</strong> กิจกรรมหรือกีฬาที่ลงท้ายด้วย <strong class="en txt-amber">-ing</strong> (มักเป็นการเคลื่อนที่เดินทางหรือทำกลางแจ้ง)</p>
+                        <div class="vocab-pills">
+                            <span class="v-pill">swimming</span>
+                            <span class="v-pill">running</span>
+                            <span class="v-pill">cycling</span>
+                            <span class="v-pill">fishing</span>
+                            <span class="v-pill">skiing</span>
+                            <span class="v-pill">hiking</span>
+                            <span class="v-pill">skating</span>
+                            <span class="v-pill">bowling</span>
+                            <span class="v-pill">jogging</span>
+                        </div>
+                    </div>
+
+                    <!-- DO -->
+                    <div class="sub-box" style="border-top: 3px solid var(--purple);">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-purple" style="font-size: 1.4rem; font-weight: 800;">DO</span>
+                            <!-- Yoga/Martial Arts SVG -->
+                            <svg width="36" height="36" viewBox="0 0 36 36">
+                                <circle cx="18" cy="8" r="4" fill="#c084fc"/>
+                                <path d="M18 13 V23 M10 17 L18 15 L26 17 M12 29 L18 23 L24 29" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 8px;"><strong>หลักการใช้:</strong> กีฬาเดี่ยวที่ไม่มีลูกบอล ศิลปะการต่อสู้ หรือการออกกำลังกาย/ฝึกทักษะร่างกาย</p>
+                        <div class="vocab-pills">
+                            <span class="v-pill">yoga</span>
+                            <span class="v-pill">karate</span>
+                            <span class="v-pill">judo</span>
+                            <span class="v-pill">gymnastics</span>
+                            <span class="v-pill">aerobics</span>
+                            <span class="v-pill">athletics</span>
+                            <span class="v-pill">kung fu</span>
+                            <span class="v-pill">taekwondo</span>
+                            <span class="v-pill">exercise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Common Traps & Grammar Integration -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <h2 class="section-title">4 จุดหลอกและข้อควรระวังที่ออกสอบบ่อยที่สุด (Exam Traps)</h2>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Trap 1 -->
+                    <div class="sub-box">
+                        <span class="badge badge-purple">ข้อยกเว้นตัวแสบ</span>
+                        <h3 style="font-size: 1.02rem; margin-top: 8px;">1. ลงท้าย <span class="en">-ing</span> ที่ไม่ใช้ <span class="en">GO</span> แต่ใช้ <span class="en txt-purple">DO</span> !</h3>
+                        <p style="font-size: 0.9rem; margin-top: 6px; color: var(--text-secondary);">
+                            แม้จะลงท้ายด้วย <span class="en">-ing</span> แต่ 2 คำนี้เป็นการต่อสู้/ฝึกฝนอยู่กับที่ ไม่ใช่การเคลื่อนที่เดินทาง จึงต้องใช้คู่กับ <strong>do</strong> เสมอ:
+                        </p>
+                        <div class="en" style="margin-top: 8px; padding: 8px 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            ✅ <strong class="txt-purple">do boxing</strong> (ชกมวยสากล)<br>
+                            ✅ <strong class="txt-purple">do weightlifting</strong> (ยกน้ำหนัก)
+                        </div>
+                    </div>
+
+                    <!-- Trap 2 -->
+                    <div class="sub-box">
+                        <span class="badge badge-amber">เชื่อมโยงเรื่อง Tense</span>
+                        <h3 style="font-size: 1.02rem; margin-top: 8px;">2. การผันกริยาตาม Tense (อดีต / กำลังทำ)</h3>
+                        <p style="font-size: 0.9rem; margin-top: 6px; color: var(--text-secondary);">
+                            ในข้อสอบ ม.2 มักออกคู่กับ <strong>Past Simple</strong> และ <strong>Past Continuous</strong> ต้องผันกริยาตัวหน้าให้ถูก Tense:
+                        </p>
+                        <div class="en" style="margin-top: 8px; padding: 8px 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); font-size: 0.88rem;">
+                            • Past Simple: <strong class="txt-cyan">played</strong> / <strong class="txt-amber">went</strong> / <strong class="txt-purple">did</strong><br>
+                            • Past Cont.: <strong class="txt-cyan">was playing</strong> / <strong class="txt-amber">were going</strong> / <strong class="txt-purple">was doing</strong>
+                        </div>
+                    </div>
+
+                    <!-- Trap 3 -->
+                    <div class="sub-box">
+                        <span class="badge badge-cyan">สะกดคำผิดบ่อย</span>
+                        <h3 style="font-size: 1.02rem; margin-top: 8px;">3. ประธานเอกพจน์ (He / She / It) ใน Present Simple</h3>
+                        <p style="font-size: 0.9rem; margin-top: 6px; color: var(--text-secondary);">
+                            เมื่อประธานเป็นคนเดียว (<span class="en">He, She, Tom</span>) คำว่า <span class="en">go</span> และ <span class="en">do</span> ลงท้ายด้วย <span class="en">o</span> ต้องเติม <strong class="en">-es</strong>:
+                        </p>
+                        <div class="en" style="margin-top: 8px; padding: 8px 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            • play → <strong class="txt-cyan">plays</strong><br>
+                            • go → <strong class="txt-amber">goes</strong> (ไม่ใช่ gos)<br>
+                            • do → <strong class="txt-purple">does</strong> (ไม่ใช่ dos)
+                        </div>
+                    </div>
+
+                    <!-- Trap 4 -->
+                    <div class="sub-box">
+                        <span class="badge badge-cyan">ปฏิเสธ & คำถาม</span>
+                        <h3 style="font-size: 1.02rem; margin-top: 8px;">4. คืนรูปเป็น V.1 หลัง <span class="en">doesn't / didn't / Did</span></h3>
+                        <p style="font-size: 0.9rem; margin-top: 6px; color: var(--text-secondary);">
+                            เมื่อมีกริยาช่วยเข้ามาแล้ว ห้ามเติม <span class="en">-s/-es</span> หรือผันเป็นช่อง 2 ซ้ำอีกเด็ดขาด:
+                        </p>
+                        <div class="en" style="margin-top: 8px; padding: 8px 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); font-size: 0.88rem;">
+                            ❌ She doesn't <span class="txt-rose" style="text-decoration:line-through;">goes</span> swimming.<br>
+                            ✅ She doesn't <strong class="txt-emerald">go</strong> swimming.<br>
+                            ✅ Did they <strong class="txt-emerald">do</strong> karate yesterday?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Quick Reference Table -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <h2 class="section-title">ตารางสรุปการผันกริยาทั้ง 3 ตัวในทุก Tense ที่เรียนใน ม.2</h2>
+                </div>
+                <div class="table-wrap">
+                    <table class="en">
+                        <thead>
+                            <tr>
+                                <th style="font-family:var(--font-th);">กริยาหลัก</th>
+                                <th>Present Simple (I/You/We/They)</th>
+                                <th>Present Simple (He/She/It)</th>
+                                <th>Past Simple (V.2)</th>
+                                <th>Past Continuous (V.ing)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="txt-cyan">PLAY</td>
+                                <td>play</td>
+                                <td>plays</td>
+                                <td class="txt-amber">played</td>
+                                <td>was / were playing</td>
+                            </tr>
+                            <tr>
+                                <td class="txt-amber">GO</td>
+                                <td>go</td>
+                                <td>goes</td>
+                                <td class="txt-amber">went</td>
+                                <td>was / were going</td>
+                            </tr>
+                            <tr>
+                                <td class="txt-purple">DO</td>
+                                <td>do</td>
+                                <td>does</td>
+                                <td class="txt-amber">did</td>
+                                <td>was / were doing</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: EXERCISE 1 - MULTIPLE CHOICE (12 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-2" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 1: เลือกคำกริยาให้ถูกคู่และถูก Tense (12 ข้อ)</h2>
+                        <p class="txt-muted">เลือก <span class="en">play / go / do</span> (รวมถึงรูปผันตาม Tense) ให้ตรงกับกีฬาและกิจกรรมในแต่ละข้อ</p>
+                    </div>
+                    <div id="scorePill-1" class="score-pill hidden">คะแนน: <span id="scoreVal-1">0</span> / 12</div>
+                </div>
+
+                <div id="quiz1Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz1()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-outline" onclick="resetQuiz1()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: EXERCISE 2 - FILL IN THE BLANKS & CONJUGATE (10 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-3" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 2: เติม <span class="en">play / go / do</span> และผันให้ถูก Tense (10 ข้อ)</h2>
+                        <p class="txt-muted">อ่านบริบทของประโยค (เช่น <span class="en">every Sunday, yesterday, when/while</span>) แล้วพิมพ์คำกริยาที่ผันถูกต้องลงในช่องว่าง</p>
+                    </div>
+                    <div id="scorePill-2" class="score-pill hidden">คะแนน: <span id="scoreVal-2">0</span> / 10</div>
+                </div>
+
+                <div id="quiz2Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz2()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-emerald" onclick="revealQuiz2()">👁️ แสดงเฉลยทั้งหมด (Reveal Answers)</button>
+                    <button class="btn btn-outline" onclick="resetQuiz2()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: EXERCISE 3 - INTERACTIVE WORD SORTING CHALLENGE (15 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-4" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 3: เกมจัดหมวดหมู่คำศัพท์ 15 กีฬาและกิจกรรม</h2>
+                        <p class="txt-muted"><strong>วิธีเล่น:</strong> แตะเลือกคำศัพท์ด้านบน 1 คำ แล้วแตะลงในกล่อง <span class="en txt-cyan">PLAY</span>, <span class="en txt-amber">GO</span> หรือ <span class="en txt-purple">DO</span> (แตะคำในกล่องเพื่อนำออก)</p>
+                    </div>
+                    <div id="scorePill-3" class="score-pill hidden">คะแนน: <span id="scoreVal-3">0</span> / 15</div>
+                </div>
+
+                <!-- Word Bank -->
+                <div style="font-weight:700; margin-bottom:6px; font-size:0.9rem;">📦 คลังคำศัพท์ (แตะเพื่อเลือกคำ):</div>
+                <div id="wordBank" class="word-bank"></div>
+
+                <!-- 3 Target Buckets -->
+                <div class="grid-3">
+                    <div class="bucket-card" style="border-top: 4px solid var(--cyan);" onclick="assignToBucket('PLAY')">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-cyan" style="font-size:1.25rem; font-weight:800;">PLAY</span>
+                            <span class="txt-muted">กีฬาเป็นทีม / มีลูกบอล</span>
+                        </div>
+                        <div id="bucket-PLAY" class="bucket-items"></div>
+                    </div>
+
+                    <div class="bucket-card" style="border-top: 4px solid var(--amber);" onclick="assignToBucket('GO')">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-amber" style="font-size:1.25rem; font-weight:800;">GO</span>
+                            <span class="txt-muted">ลงท้าย -ing (เคลื่อนที่)</span>
+                        </div>
+                        <div id="bucket-GO" class="bucket-items"></div>
+                    </div>
+
+                    <div class="bucket-card" style="border-top: 4px solid var(--purple);" onclick="assignToBucket('DO')">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="en txt-purple" style="font-size:1.25rem; font-weight:800;">DO</span>
+                            <span class="txt-muted">ศิลปะต่อสู้ / ยิม / ข้อยกเว้น</span>
+                        </div>
+                        <div id="bucket-DO" class="bucket-items"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkSortingGame()">✅ ตรวจการจัดหมวดหมู่ (Check Sorting)</button>
+                    <button class="btn btn-emerald" onclick="revealSortingGame()">👁️ แสดงเฉลยทั้งหมด (Reveal All)</button>
+                    <button class="btn btn-outline" onclick="resetSortingGame()">🔄 เริ่มใหม่ (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastMsg"></div>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC (SELF-CONTAINED, ZERO EXTERNAL DEPENDENCIES)
+         ========================================================================= -->
+    <script>
+        /* -------------------------------------------------------------------------
+           1. QUIZ DATA
+           ------------------------------------------------------------------------- */
+        const quiz1Data = [
+            {
+                id: 1,
+                before: "My brothers",
+                options: ["play", "go", "do"],
+                after: "football in the park every evening.",
+                answer: "play",
+                explanation: "football เป็นกีฬาที่มีลูกบอลและเล่นเป็นทีม ใช้คู่กับ play"
+            },
+            {
+                id: 2,
+                before: "In winter, many tourists",
+                options: ["play", "go", "do"],
+                after: "skiing in the mountains.",
+                answer: "go",
+                explanation: "skiing เป็นกิจกรรมกลางแจ้งที่ลงท้ายด้วย -ing ใช้คู่กับ go"
+            },
+            {
+                id: 3,
+                before: "My mother",
+                options: ["plays", "goes", "does"],
+                after: "yoga every morning to stay healthy.",
+                answer: "does",
+                explanation: "yoga เป็นการออกกำลังกาย/ฝึกทักษะร่างกาย ใช้ do และประธาน My mother เป็นเอกพจน์ จึงผันเป็น does"
+            },
+            {
+                id: 4,
+                before: "Be careful! That's a trap: Ken",
+                options: ["plays", "goes", "does"],
+                after: "boxing at the gym twice a week.",
+                answer: "does",
+                explanation: "⚠️ จุดหลอก! boxing แม้จะลงท้ายด้วย -ing แต่เป็นกีฬาต่อสู้บนเวที ใช้ do (ผันตามประธาน Ken เป็น does)"
+            },
+            {
+                id: 5,
+                before: "Yesterday, we",
+                options: ["played", "went", "did"],
+                after: "swimming at the new sports center.",
+                answer: "went",
+                explanation: "swimming ลงท้ายด้วย -ing ใช้ go และมีคำว่า Yesterday (อดีต) จึงผันเป็น went"
+            },
+            {
+                id: 6,
+                before: "Can you",
+                options: ["play", "go", "do"],
+                after: "chess? Let's have a match!",
+                answer: "play",
+                explanation: "chess (หมากรุก) เป็นเกมที่มีการแข่งขันแพ้-ชนะ ใช้คู่กับ play"
+            },
+            {
+                id: 7,
+                before: "Lisa",
+                options: ["was playing", "was going", "was doing"],
+                after: "gymnastics when she hurt her ankle.",
+                answer: "was doing",
+                explanation: "gymnastics เป็นกีฬาเดี่ยวฝึกทักษะร่างกาย ใช้ do (ในรูป Past Continuous คือ was doing)"
+            },
+            {
+                id: 8,
+                before: "They love nature, so they often",
+                options: ["play", "go", "do"],
+                after: "hiking on weekends.",
+                answer: "go",
+                explanation: "hiking (เดินป่า) ลงท้ายด้วย -ing ใช้คู่กับ go"
+            },
+            {
+                id: 9,
+                before: "Strong athletes",
+                options: ["play", "go", "do"],
+                after: "weightlifting to build muscles.",
+                answer: "do",
+                explanation: "⚠️ จุดหลอกข้อที่ 2! weightlifting (ยกน้ำหนัก) แม้ลงท้ายด้วย -ing แต่จัดอยู่ในกลุ่มฝึกพละกำลัง ใช้ do"
+            },
+            {
+                id: 10,
+                before: "Did your sister",
+                options: ["play", "go", "do"],
+                after: "badminton with you last Sunday?",
+                answer: "play",
+                explanation: "badminton (แบดมินตัน) ใช้คู่กับ play และหลัง Did ใช้กริยาไม่ผัน (V.1)"
+            },
+            {
+                id: 11,
+                before: "My grandfather",
+                options: ["plays", "goes", "does"],
+                after: "fishing by the river every Saturday.",
+                answer: "goes",
+                explanation: "fishing ลงท้ายด้วย -ing ใช้ go และประธาน My grandfather เป็นเอกพจน์ จึงเติม -es เป็น goes"
+            },
+            {
+                id: 12,
+                before: "While Tom",
+                options: ["was playing", "was going", "was doing"],
+                after: "cycling, it suddenly started to rain.",
+                answer: "was going",
+                explanation: "cycling (ปั่นจักรยาน) ลงท้ายด้วย -ing ใช้ go (รูป Past Continuous หลัง While คือ was going)"
+            }
+        ];
+
+        const quiz2Data = [
+            {
+                id: 1,
+                before: "Tom usually",
+                after: "basketball after school. (Present Simple)",
+                answers: ["plays"],
+                explanation: "basketball ใช้ play และประธาน Tom เป็นเอกพจน์ + usually (Present Simple) → plays"
+            },
+            {
+                id: 2,
+                before: "We",
+                after: "cycling in the park yesterday afternoon. (Past Simple)",
+                answers: ["went"],
+                explanation: "cycling ใช้ go และมีคำว่า yesterday (อดีต) → ผัน go เป็น went"
+            },
+            {
+                id: 3,
+                before: "Sarah",
+                after: "karate every Tuesday and Thursday. (Present Simple)",
+                answers: ["does"],
+                explanation: "karate (ศิลปะการต่อสู้) ใช้ do และประธาน Sarah เป็นเอกพจน์ → ผัน do เป็น does"
+            },
+            {
+                id: 4,
+                before: "When the phone rang, I",
+                after: "aerobics in the living room. (Past Continuous)",
+                answers: ["was doing"],
+                explanation: "aerobics ใช้ do และกำลังทำอยู่ตอนโทรศัพท์ดัง (Past Continuous กับประธาน I) → was doing"
+            },
+            {
+                id: 5,
+                before: "My dad",
+                after: "golf with his friends last weekend. (Past Simple)",
+                answers: ["played"],
+                explanation: "golf ใช้ play และมีคำว่า last weekend (อดีต) → played"
+            },
+            {
+                id: 6,
+                before: "She doesn't",
+                after: "jogging when it is raining. (Present Simple - Negative)",
+                answers: ["go"],
+                explanation: "jogging ใช้ go และหลัง doesn't ต้องใช้กริยาไม่ผัน (V.1) → go"
+            },
+            {
+                id: 7,
+                before: "While the kids",
+                after: "table tennis, their mom made snacks. (Past Continuous)",
+                answers: ["were playing"],
+                explanation: "table tennis ใช้ play และประธาน the kids (พหูพจน์) ใน Past Continuous → were playing"
+            },
+            {
+                id: 8,
+                before: "He",
+                after: "judo when he was in primary school. (Past Simple)",
+                answers: ["did"],
+                explanation: "judo ใช้ do และมีคำว่า when he was... (อดีต) → ผัน do เป็น did"
+            },
+            {
+                id: 9,
+                before: "Look! They are",
+                after: "skating on the ice rink right now. (Present Continuous)",
+                answers: ["going"],
+                explanation: "skating ลงท้ายด้วย -ing ใช้ go (หลัง are ใน Present Continuous → going)"
+            },
+            {
+                id: 10,
+                before: "My uncle",
+                after: "weightlifting at the fitness club three times a week. (Present Simple)",
+                answers: ["does"],
+                explanation: "weightlifting เป็นข้อยกเว้นที่ใช้ do และประธาน My uncle เป็นเอกพจน์ → does"
+            }
+        ];
+
+        const sortingWordsData = [
+            { id: "w1", word: "volleyball", category: "PLAY" },
+            { id: "w2", word: "swimming", category: "GO" },
+            { id: "w3", word: "yoga", category: "DO" },
+            { id: "w4", word: "badminton", category: "PLAY" },
+            { id: "w5", word: "boxing", category: "DO" },
+            { id: "w6", word: "cycling", category: "GO" },
+            { id: "w7", word: "chess", category: "PLAY" },
+            { id: "w8", word: "karate", category: "DO" },
+            { id: "w9", word: "fishing", category: "GO" },
+            { id: "w10", word: "weightlifting", category: "DO" },
+            { id: "w11", word: "tennis", category: "PLAY" },
+            { id: "w12", word: "hiking", category: "GO" },
+            { id: "w13", word: "gymnastics", category: "DO" },
+            { id: "w14", word: "bowling", category: "GO" },
+            { id: "w15", word: "table tennis", category: "PLAY" }
+        ];
+
+        /* -------------------------------------------------------------------------
+           2. TAB, THEME & STANDALONE DOWNLOAD FUNCTIONS
+           ------------------------------------------------------------------------- */
+        function openTab(tabIndex) {
+            if (document.body.classList.contains('a4-expanded')) {
+                document.body.classList.remove('a4-expanded');
+            }
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('tabPanel-' + tabIndex).classList.add('active');
+            document.getElementById('tabBtn-' + tabIndex).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePrintA4Mode() {
+            const body = document.body;
+            const isLight = body.classList.toggle('light-mode');
+            const label = document.getElementById('modeToggleText');
+
+            if (isLight) {
+                body.classList.add('a4-expanded');
+                label.textContent = 'กลับสู่โหมดกลางคืน (Dark Mode)';
+                showToast('สลับเป็นโหมดสว่างและขยายทุกหัวข้อพร้อมพิมพ์ A4 แล้ว (กด Ctrl+P หรือแชร์→พิมพ์)');
+            } else {
+                body.classList.remove('a4-expanded');
+                label.textContent = 'โหมดพิมพ์ A4 / Light Mode';
+                openTab(1);
+            }
+        }
+
+        function downloadStandaloneHTML() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'play-go-do-collocations-m2.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('✅ กำลังดาวน์โหลดไฟล์ play-go-do-collocations-m2.html');
+            } catch (err) {
+                showToast('⚠️ หากดาวน์โหลดอัตโนมัติไม่ได้ ให้กด Cmd+S / Ctrl+S เพื่อบันทึกหน้าเว็บครับ');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3800);
+        }
+
+        function cleanStr(s) {
+            return s.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        /* -------------------------------------------------------------------------
+           3. QUIZ 1: MULTIPLE CHOICE (12 ITEMS)
+           ------------------------------------------------------------------------- */
+        let q1Answers = {};
+
+        function renderQuiz1() {
+            const container = document.getElementById('quiz1Container');
+            container.innerHTML = quiz1Data.map(item => `
+                <div class="q-item" id="q1-box-${item.id}">
+                    <div class="en" style="font-size: 1rem;">
+                        <strong class="txt-cyan">${item.id}.</strong> ${item.before}
+                        <span class="choice-group">
+                            ${item.options.map(opt => `
+                                <button type="button" class="choice-btn q1-btn-${item.id}"
+                                    id="q1-opt-${item.id}-${opt.replace(/\s+/g, '_')}"
+                                    onclick="pickQuiz1(${item.id}, '${opt}')">${opt}</button>
+                            `).join('')}
+                        </span>
+                        ${item.after}
+                    </div>
+                    <div id="q1-fb-${item.id}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function pickQuiz1(id, val) {
+            q1Answers[id] = val;
+            document.querySelectorAll(`.q1-btn-${id}`).forEach(b => b.classList.remove('selected'));
+            document.getElementById(`q1-opt-${id}-${val.replace(/\s+/g, '_')}`).classList.add('selected');
+        }
+
+        function checkQuiz1() {
+            let score = 0;
+            quiz1Data.forEach(item => {
+                const picked = q1Answers[item.id];
+                const box = document.getElementById(`q1-box-${item.id}`);
+                const fb = document.getElementById(`q1-fb-${item.id}`);
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (picked === item.answer) {
+                    score++;
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    const status = picked ? `เลือก "${picked}"` : "ยังไม่ได้เลือก";
+                    fb.innerHTML = `❌ <strong>ยังไม่ถูก</strong> (${status}) • เฉลยคือ <strong class="en">${item.answer}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-1').textContent = score;
+            document.getElementById('scorePill-1').classList.remove('hidden');
+        }
+
+        function resetQuiz1() {
+            q1Answers = {};
+            document.getElementById('scorePill-1').classList.add('hidden');
+            renderQuiz1();
+        }
+
+        /* -------------------------------------------------------------------------
+           4. QUIZ 2: FILL IN THE BLANKS & CONJUGATE (10 ITEMS)
+           ------------------------------------------------------------------------- */
+        function renderQuiz2() {
+            const container = document.getElementById('quiz2Container');
+            container.innerHTML = quiz2Data.map(item => `
+                <div class="q-item" id="q2-box-${item.id}">
+                    <div class="en" style="font-size: 1rem;">
+                        <strong class="txt-cyan">${item.id}.</strong> ${item.before}
+                        <input type="text" class="blank-input" id="q2-in-${item.id}" placeholder="เติมคำกริยา" autocomplete="off">
+                        ${item.after}
+                    </div>
+                    <div id="q2-fb-${item.id}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkQuiz2() {
+            let score = 0;
+            quiz2Data.forEach(item => {
+                const input = document.getElementById(`q2-in-${item.id}`);
+                const box = document.getElementById(`q2-box-${item.id}`);
+                const fb = document.getElementById(`q2-fb-${item.id}`);
+
+                const isOk = item.answers.includes(cleanStr(input.value));
+                input.classList.remove('input-ok', 'input-err');
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (isOk) {
+                    score++;
+                    input.classList.add('input-ok');
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    input.classList.add('input-err');
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    fb.innerHTML = `❌ <strong>เฉลยคือ:</strong> <strong class="en">${item.answers[0]}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-2').textContent = score;
+            document.getElementById('scorePill-2').classList.remove('hidden');
+        }
+
+        function revealQuiz2() {
+            quiz2Data.forEach(item => {
+                document.getElementById(`q2-in-${item.id}`).value = item.answers[0];
+            });
+            checkQuiz2();
+        }
+
+        function resetQuiz2() {
+            document.getElementById('scorePill-2').classList.add('hidden');
+            renderQuiz2();
+        }
+
+        /* -------------------------------------------------------------------------
+           5. QUIZ 3: INTERACTIVE WORD SORTING GAME (15 ITEMS)
+           ------------------------------------------------------------------------- */
+        let selectedWordId = null;
+        let wordPlacements = {}; // wordId -> 'PLAY' | 'GO' | 'DO' | null
+        let sortingChecked = false;
+
+        function renderSortingGame() {
+            const bank = document.getElementById('wordBank');
+            const bPlay = document.getElementById('bucket-PLAY');
+            const bGo = document.getElementById('bucket-GO');
+            const bDo = document.getElementById('bucket-DO');
+
+            bank.innerHTML = '';
+            bPlay.innerHTML = '';
+            bGo.innerHTML = '';
+            bDo.innerHTML = '';
+
+            sortingWordsData.forEach(item => {
+                const placed = wordPlacements[item.id];
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'sort-chip';
+                chip.textContent = item.word;
+
+                if (selectedWordId === item.id) {
+                    chip.classList.add('active-chip');
+                }
+
+                if (sortingChecked && placed) {
+                    chip.classList.add(placed === item.category ? 'chip-ok' : 'chip-err');
+                }
+
+                chip.onclick = (e) => {
+                    e.stopPropagation();
+                    if (placed) {
+                        // Return to word bank
+                        delete wordPlacements[item.id];
+                        sortingChecked = false;
+                        document.getElementById('scorePill-3').classList.add('hidden');
+                        selectedWordId = item.id;
+                    } else {
+                        selectedWordId = (selectedWordId === item.id) ? null : item.id;
+                    }
+                    renderSortingGame();
+                };
+
+                if (!placed) {
+                    bank.appendChild(chip);
+                } else if (placed === 'PLAY') {
+                    bPlay.appendChild(chip);
+                } else if (placed === 'GO') {
+                    bGo.appendChild(chip);
+                } else if (placed === 'DO') {
+                    bDo.appendChild(chip);
+                }
+            });
+
+            if (bank.children.length === 0) {
+                bank.innerHTML = '<span class="txt-muted">จัดวางคำศัพท์ครบทั้ง 15 คำแล้ว กดปุ่มตรวจคำตอบด้านล่างได้เลยครับ!</span>';
+            }
+        }
+
+        function assignToBucket(bucketName) {
+            if (!selectedWordId) {
+                showToast('👆 กรุณาแตะเลือกคำศัพท์ในคลังด้านบนก่อน แล้วค่อยแตะลงในกล่องครับ');
+                return;
+            }
+            wordPlacements[selectedWordId] = bucketName;
+            selectedWordId = null;
+            sortingChecked = false;
+            document.getElementById('scorePill-3').classList.add('hidden');
+            renderSortingGame();
+        }
+
+        function checkSortingGame() {
+            let score = 0;
+            sortingWordsData.forEach(item => {
+                if (wordPlacements[item.id] === item.category) {
+                    score++;
+                }
+            });
+            sortingChecked = true;
+            selectedWordId = null;
+            renderSortingGame();
+            document.getElementById('scoreVal-3').textContent = score;
+            document.getElementById('scorePill-3').classList.remove('hidden');
+        }
+
+        function revealSortingGame() {
+            sortingWordsData.forEach(item => {
+                wordPlacements[item.id] = item.category;
+            });
+            checkSortingGame();
+        }
+
+        function resetSortingGame() {
+            selectedWordId = null;
+            wordPlacements = {};
+            sortingChecked = false;
+            document.getElementById('scorePill-3').classList.add('hidden');
+            renderSortingGame();
+        }
+
+        /* -------------------------------------------------------------------------
+           6. INITIALIZE ALL COMPONENTS ON LOAD
+           ------------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz1();
+            renderQuiz2();
+            renderSortingGame();
+        });
+    </script>
+</body>
+</html>

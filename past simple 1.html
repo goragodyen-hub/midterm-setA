@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวเข้ม Past Simple vs. Past Continuous (ม.2)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                        eng: ['Inter', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#162032',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS Variables for Seamless Theme Switching & Print */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sub: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --accent-blue: #0284c7;
+            --accent-amber: #d97706;
+        }
+
+        html.dark {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-sub: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-blue: #38bdf8;
+            --accent-amber: #f59e0b;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border-color: var(--border-color);
+        }
+
+        .theme-sub {
+            background-color: var(--bg-sub);
+            border-color: var(--border-color);
+        }
+
+        .eng-text {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+        }
+
+        /* Custom Scrollbar for horizontal tabs on mobile/iPad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print Media Query for Clean A4 Printing */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                opacity: 1 !important;
+                margin-bottom: 20px !important;
+            }
+            .theme-card, .theme-sub {
+                background-color: #ffffff !important;
+                border: 1px solid #94a3b8 !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-break-before {
+                page-break-before: always;
+                break-before: page;
+            }
+            input[type="text"] {
+                border: none !important;
+                border-bottom: 1.5px solid #000000 !important;
+                background: transparent !important;
+                color: #000000 !important;
+                border-radius: 0 !important;
+            }
+            .print-header-badge {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                background: #f1f5f9 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Header & Theme/Print Controls -->
+    <header class="theme-card border-b sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="print-header-badge px-2.5 py-0.5 text-xs font-bold rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">
+                            English Grammar • ม.2
+                        </span>
+                        <span class="print-header-badge px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                            สรุปเนื้อหา + แบบฝึกหัด 3 ชุด
+                        </span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight text-slate-900 dark:text-white">
+                        ติวเข้ม <span class="eng-text text-sky-600 dark:text-sky-400">Past Simple</span> vs. <span class="eng-text text-amber-600 dark:text-amber-400">Past Continuous</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                        สรุปโครงสร้าง หลักการใช้ ข้อควรระวัง และแบบฝึกหัดพร้อมเฉลยละเอียด
+                    </p>
+                </div>
+
+                <!-- Action Buttons (Theme & A4 Print) -->
+                <div class="flex items-center gap-2 no-print self-start md:self-center">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold border theme-sub hover:border-sky-400 transition-all active:scale-95 cursor-pointer">
+                        <span id="themeIcon">☀️</span>
+                        <span id="themeLabel">โหมดสว่าง (Light)</span>
+                    </button>
+                    <button onclick="prepareAndPrint()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-all active:scale-95 cursor-pointer">
+                        <span>🖨️</span>
+                        <span>พิมพ์ A4</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-2 overflow-x-auto no-scrollbar mt-4 pt-2 border-t border-slate-200 dark:border-slate-700/70 no-print" aria-label="Tabs">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-sky-500 text-slate-950 shadow-sm cursor-pointer">
+                    1. สรุปเนื้อหา & ข้อควรระวัง
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60 cursor-pointer">
+                    2. เลือกคำตอบ (10 ข้อ)
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60 cursor-pointer">
+                    3. เติมคำในช่องว่าง (7 ข้อ)
+                </button>
+                <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60 cursor-pointer">
+                    4. ดูภาพแต่งประโยค (8 ภาพ)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: STUDY GUIDE & COMMON TRAPS                                     -->
+        <!-- ===================================================================== -->
+        <section id="tab1" class="tab-content space-y-6">
+            
+            <!-- Section 1.1: Formula Comparison Table -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-500 flex items-center justify-center font-bold text-lg">1</span>
+                    <h2 class="text-lg sm:text-xl font-bold">โครงสร้างประโยคเทียบกันชัด ๆ (Formulas)</h2>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-300 dark:border-slate-700">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-300 dark:border-slate-700 text-sm">
+                                <th class="p-3.5 font-bold w-1/5">รูปแบบประโยค</th>
+                                <th class="p-3.5 font-bold text-amber-600 dark:text-amber-400 w-2/5">
+                                    Past Simple (อดีตธรรมดา / เหตุการณ์สั้น)
+                                </th>
+                                <th class="p-3.5 font-bold text-sky-600 dark:text-sky-400 w-2/5">
+                                    Past Continuous (อดีตกำลังทำ / ต่อเนื่อง)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700/80 text-sm sm:text-base">
+                            <tr>
+                                <td class="p-3.5 font-bold">บอกเล่า (+)</td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-amber-600 dark:text-amber-300">S + V.2</div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. I walked / She went</div>
+                                </td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-sky-600 dark:text-sky-300">S + was / were + V.ing</div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. I was walking / They were going</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold">ปฏิเสธ (-)</td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-amber-600 dark:text-amber-300">S + didn't + V.1 <span class="font-sans text-xs font-normal">(ไม่ผัน)</span></div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. I didn't walk / She didn't go</div>
+                                </td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-sky-600 dark:text-sky-300">S + wasn't / weren't + V.ing</div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. I wasn't walking / They weren't going</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold">คำถาม (?)</td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-amber-600 dark:text-amber-300">Did + S + V.1 <span class="font-sans text-xs font-normal">(ไม่ผัน)</span>?</div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. Did you walk? / Did she go?</div>
+                                </td>
+                                <td class="p-3.5">
+                                    <div class="eng-text font-bold text-sky-600 dark:text-sky-300">Was / Were + S + V.ing?</div>
+                                    <div class="eng-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ex. Was she walking? / Were they going?</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Was vs Were Reminder Box -->
+                <div class="mt-4 p-4 rounded-xl theme-sub border flex flex-col sm:flex-row gap-4 justify-between">
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-600 dark:text-sky-300 font-bold eng-text text-sm">was / wasn't</span>
+                        <span class="text-sm">ใช้กับประธาน<strong>เอกพจน์</strong>: <span class="eng-text font-semibold">I, He, She, It</span>, ชื่อคน 1 คน (เช่น My father, Sue)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold eng-text text-sm">were / weren't</span>
+                        <span class="text-sm">ใช้กับประธาน<strong>พหูพจน์</strong>: <span class="eng-text font-semibold">You, We, They</span>, คน/สิ่งของตั้งแต่ 2 อย่างขึ้นไป</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 1.2: 3 Key Scenarios -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold text-lg">2</span>
+                    <h2 class="text-lg sm:text-xl font-bold">3 สถานการณ์หลักที่ออกสอบบ่อยที่สุด</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Scenario 1 -->
+                    <div class="theme-sub border rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-400">พบบ่อยอันดับ 1</span>
+                                <span class="text-lg">⚡</span>
+                            </div>
+                            <h3 class="font-bold text-base mb-1">1. ทำค้างอยู่ แล้วมีเหตุการณ์ "แทรก"</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-3">
+                                • ทำอยู่ก่อน (ยาวนาน) = <span class="text-sky-600 dark:text-sky-400 font-bold eng-text">Past Cont.</span><br>
+                                • เกิดสั้น ๆ แทรกเข้ามา = <span class="text-amber-600 dark:text-amber-400 font-bold eng-text">Past Simple</span>
+                            </p>
+                            <!-- Visual Timeline SVG -->
+                            <div class="my-3 p-2.5 rounded-lg bg-slate-200/70 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700">
+                                <svg viewBox="0 0 240 52" class="w-full h-12">
+                                    <line x1="10" y1="36" x2="230" y2="36" stroke="#64748b" stroke-width="2" stroke-dasharray="3,3"/>
+                                    <path d="M 25 22 Q 40 12, 55 22 T 85 22 T 115 22 T 145 22 T 175 22" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                                    <text x="25" y="11" fill="#38bdf8" font-size="9" font-weight="bold">was washing (ทำอยู่)</text>
+                                    <circle cx="135" cy="36" r="5" fill="#f59e0b"/>
+                                    <line x1="135" y1="20" x2="135" y2="36" stroke="#f59e0b" stroke-width="2"/>
+                                    <text x="143" y="48" fill="#f59e0b" font-size="9" font-weight="bold">rang (แทรก)</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20">
+                            <p class="eng-text font-semibold">I <span class="text-sky-500 underline">was washing</span> the dishes when the phone <span class="text-amber-500 underline">rang</span>.</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">ฉันกำลังล้างจาน ตอนที่โทรศัพท์ดังขึ้น</p>
+                        </div>
+                    </div>
+
+                    <!-- Scenario 2 -->
+                    <div class="theme-sub border rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/20 text-sky-600 dark:text-sky-400">ทำคู่ขนาน</span>
+                                <span class="text-lg">🔄</span>
+                            </div>
+                            <h3 class="font-bold text-base mb-1">2. กำลังทำ 2 อย่าง "พร้อม ๆ กัน"</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-3">
+                                ต่างฝ่ายต่างกำลังทำกิจกรรมของตัวเองในช่วงเวลาเดียวกัน ใช้ <span class="text-sky-600 dark:text-sky-400 font-bold eng-text">Past Cont.</span> ทั้งคู่
+                            </p>
+                            <!-- Visual Timeline SVG -->
+                            <div class="my-3 p-2.5 rounded-lg bg-slate-200/70 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700">
+                                <svg viewBox="0 0 240 52" class="w-full h-12">
+                                    <path d="M 20 16 Q 35 8, 50 16 T 80 16 T 110 16 T 140 16 T 170 16 T 200 16" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <text x="20" y="9" fill="#38bdf8" font-size="8.5" font-weight="bold">Mom was cooking</text>
+                                    <path d="M 20 40 Q 35 32, 50 40 T 80 40 T 110 40 T 140 40 T 170 40 T 200 40" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <text x="20" y="50" fill="#38bdf8" font-size="8.5" font-weight="bold">Dad was reading</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20">
+                            <p class="eng-text font-semibold">While Mom <span class="text-sky-500 underline">was cooking</span>, Dad <span class="text-sky-500 underline">was reading</span>.</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">ระหว่างที่แม่กำลังทำอาหาร พ่อก็กำลังอ่านหนังสือ</p>
+                        </div>
+                    </div>
+
+                    <!-- Scenario 3 -->
+                    <div class="theme-sub border rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400">เรียงลำดับ</span>
+                                <span class="text-lg">➡️</span>
+                            </div>
+                            <h3 class="font-bold text-base mb-1">3. เกิด "ต่อเนื่องตามลำดับ" (1→2)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-3">
+                                ทำสิ่งแรกเสร็จแล้วทำสิ่งต่อไปทันที ไม่ได้ทำค้างไว้ ใช้ <span class="text-amber-600 dark:text-amber-400 font-bold eng-text">Past Simple (V.2)</span> ทั้งหมด
+                            </p>
+                            <!-- Visual Timeline SVG -->
+                            <div class="my-3 p-2.5 rounded-lg bg-slate-200/70 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700">
+                                <svg viewBox="0 0 240 52" class="w-full h-12">
+                                    <line x1="20" y1="28" x2="220" y2="28" stroke="#64748b" stroke-width="2"/>
+                                    <circle cx="65" cy="28" r="6" fill="#f59e0b"/>
+                                    <text x="45" y="16" fill="#f59e0b" font-size="9" font-weight="bold">1. got up</text>
+                                    <path d="M 85 28 L 135 28" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+                                    <circle cx="165" cy="28" r="6" fill="#f59e0b"/>
+                                    <text x="145" y="16" fill="#f59e0b" font-size="9" font-weight="bold">2. went</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                            <p class="eng-text font-semibold">Tony <span class="text-amber-500 underline">got</span> out of bed and <span class="text-amber-500 underline">went</span> to the bathroom.</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">โทนี่ลุกจากเตียง แล้วก็เดินเข้าห้องน้ำ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signal Words Banner -->
+                <div class="mt-5 p-4 rounded-xl bg-gradient-to-r from-sky-500/15 via-slate-500/5 to-amber-500/15 border border-sky-500/30">
+                    <h3 class="font-bold text-base mb-2 flex items-center gap-2">
+                        <span>🔑</span> <span>สูตรลัดจับคำเชื่อม (Signal Words)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3 rounded-lg theme-card border">
+                            <span class="eng-text font-extrabold text-sky-600 dark:text-sky-400 text-base">WHILE</span> (ในขณะที่ / ระหว่างที่)<br>
+                            👉 ตามหลังด้วย <strong class="eng-text text-sky-600 dark:text-sky-300">Past Continuous (was/were + V.ing)</strong> เสมอ
+                        </div>
+                        <div class="p-3 rounded-lg theme-card border">
+                            <span class="eng-text font-extrabold text-amber-600 dark:text-amber-400 text-base">WHEN</span> (เมื่อ / ตอนที่)<br>
+                            👉 มักตามหลังด้วย <strong class="eng-text text-amber-600 dark:text-amber-300">Past Simple (V.2)</strong> (จุดเวลาที่เกิดเหตุแทรก)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 1.3: Common Traps & Irregular Verbs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Traps (7 cols) -->
+                <div class="lg:col-span-7 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-500 flex items-center justify-center font-bold text-lg">⚠️</span>
+                        <h2 class="text-lg sm:text-xl font-bold">ข้อควรระวัง & จุดที่เด็กมักพลาดบ่อย</h2>
+                    </div>
+
+                    <ul class="space-y-3 text-sm">
+                        <li class="p-3 rounded-xl theme-sub border">
+                            <strong class="text-rose-500">1. ลืมคืนรูปกริยาเป็น V.1 หลัง did / didn't:</strong>
+                            <div class="eng-text mt-1">
+                                ❌ She didn't <span class="line-through text-rose-400">went</span>. / What did he <span class="line-through text-rose-400">did</span>?<br>
+                                ✅ She didn't <span class="text-emerald-500 font-bold">go</span>. / What did he <span class="text-emerald-500 font-bold">do</span>?
+                            </div>
+                        </li>
+                        <li class="p-3 rounded-xl theme-sub border">
+                            <strong class="text-rose-500">2. กริยาบอกความรู้สึก/ความคิด (Stative Verbs) ไม่เติม -ing:</strong>
+                            <p class="text-slate-600 dark:text-slate-400 mt-0.5">คำว่า <span class="eng-text font-semibold">know, like, love, want, need, understand, hear</span> ใช้ Past Simple แทน เช่น <span class="eng-text font-semibold text-emerald-500">I knew</span> (ไม่ใช้ I was knowing)</p>
+                        </li>
+                        <li class="p-3 rounded-xl theme-sub border">
+                            <strong class="text-rose-500">3. กฎการเติม -ing ท้ายคำกริยา:</strong>
+                            <p class="mt-0.5">
+                                • ลงท้าย <span class="eng-text font-bold">e</span> ตัด e ทิ้ง: <span class="eng-text">take → <b>taking</b>, make → <b>making</b>, cycle → <b>cycling</b></span><br>
+                                • สระเสียงสั้น 1 ตัว + สะกด 1 ตัว เบิ้ลตัวสะกด: <span class="eng-text">run → <b>running</b>, sit → <b>sitting</b></span>
+                            </p>
+                        </li>
+                        <li class="p-3 rounded-xl theme-sub border">
+                            <strong class="text-rose-500">4. แยกให้ออกระหว่าง "เหตุการณ์เรียงลำดับ" กับ "เหตุการณ์แทรก":</strong>
+                            <p class="mt-0.5">เช่น <span class="eng-text font-semibold">"When I arrived, I went into the kitchen."</span> (พอมาถึง ก็เดินเข้าครัว) การมาถึงเป็นจุดเวลาสั้น ๆ ไม่ได้ทำค้างไว้ จึงใช้ V.2 ทั้งคู่</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Irregular Verbs Cheat Sheet (5 cols) -->
+                <div class="lg:col-span-5 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-500 flex items-center justify-center font-bold text-lg">📖</span>
+                        <h2 class="text-lg sm:text-xl font-bold">ตารางกริยา 3 ช่อง (คำที่เจอในชีต)</h2>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">ท่องจำตัวเปลี่ยนรูป (Irregular Verbs) เหล่านี้ให้แม่น ก่อนลุยแบบฝึกหัด!</p>
+
+                    <div class="overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700">
+                        <table class="w-full text-left text-xs sm:text-sm eng-text">
+                            <thead class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-300 dark:border-slate-700 font-sans">
+                                <tr>
+                                    <th class="p-2.5">V.1 (ปกติ)</th>
+                                    <th class="p-2.5 text-amber-600 dark:text-amber-400">V.2 (อดีต)</th>
+                                    <th class="p-2.5">ความหมาย</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-700/80">
+                                <tr><td class="p-2 font-medium">catch</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">caught</td><td class="p-2 font-sans">จับ / ติดไฟ (catch fire)</td></tr>
+                                <tr><td class="p-2 font-medium">ring</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">rang</td><td class="p-2 font-sans">ดัง (โทรศัพท์/กริ่ง)</td></tr>
+                                <tr><td class="p-2 font-medium">bite</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">bit</td><td class="p-2 font-sans">กัด</td></tr>
+                                <tr><td class="p-2 font-medium">fall</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">fell</td><td class="p-2 font-sans">ล้ม / ตก</td></tr>
+                                <tr><td class="p-2 font-medium">steal</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">stole</td><td class="p-2 font-sans">ขโมย</td></tr>
+                                <tr><td class="p-2 font-medium">break</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">broke</td><td class="p-2 font-sans">ทำแตก / หัก</td></tr>
+                                <tr><td class="p-2 font-medium">come</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">came</td><td class="p-2 font-sans">มา</td></tr>
+                                <tr><td class="p-2 font-medium">see</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">saw</td><td class="p-2 font-sans">เห็น</td></tr>
+                                <tr><td class="p-2 font-medium">get</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">got</td><td class="p-2 font-sans">ได้รับ / ลุกขึ้น</td></tr>
+                                <tr><td class="p-2 font-medium">go</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">went</td><td class="p-2 font-sans">ไป</td></tr>
+                                <tr><td class="p-2 font-medium">hear</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">heard</td><td class="p-2 font-sans">ได้ยิน</td></tr>
+                                <tr><td class="p-2 font-medium">take</td><td class="p-2 font-bold text-amber-600 dark:text-amber-300">took</td><td class="p-2 font-sans">หยิบไป / เอาไป</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: PART 1 - MULTIPLE CHOICE (10 QUESTIONS)                        -->
+        <!-- ===================================================================== -->
+        <section id="tab2" class="tab-content hidden print-break-before space-y-5">
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold">แบบฝึกหัด Part 1: เลือกคำตอบที่ถูกต้อง (10 ข้อ)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คลิกเลือกคำกริยาที่ถูกต้องในแต่ละประโยค จากนั้นกดตรวจคำตอบ</p>
+                    </div>
+                    <div id="part1ScoreBadge" class="hidden px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 font-bold text-sm">
+                        คะแนน: <span id="part1ScoreText">0</span> / 10
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="part1QuestionsList" class="mt-4 space-y-3.5">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-3 no-print">
+                    <button onclick="checkPart1()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer">
+                        ✅ ตรวจคำตอบ (Check Answers)
+                    </button>
+                    <button onclick="resetPart1()" class="px-5 py-3 rounded-xl theme-sub border hover:border-slate-400 font-semibold text-sm transition-all active:scale-95 cursor-pointer">
+                        🔄 รีเซ็ต (Reset)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: PART 2 - FILL IN THE BLANKS (7 QUESTIONS)                      -->
+        <!-- ===================================================================== -->
+        <section id="tab3" class="tab-content hidden print-break-before space-y-5">
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold">แบบฝึกหัด Part 2: ผันคำกริยาในวงเล็บ (7 ข้อ)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">พิมพ์รูป Past Simple (V.2) หรือ Past Continuous (was/were + V.ing) ลงในช่องว่าง</p>
+                    </div>
+                    <div id="part2ScoreBadge" class="hidden px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 font-bold text-sm">
+                        คะแนน: <span id="part2ScoreText">0</span> / 14 ช่อง
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="part2QuestionsList" class="mt-4 space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-3 no-print">
+                    <button onclick="checkPart2()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer">
+                        ✅ ตรวจคำตอบ (Check Answers)
+                    </button>
+                    <button onclick="showAnswersPart2()" class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer">
+                        💡 แสดงเฉลย (Show Answers)
+                    </button>
+                    <button onclick="resetPart2()" class="px-5 py-3 rounded-xl theme-sub border hover:border-slate-400 font-semibold text-sm transition-all active:scale-95 cursor-pointer">
+                        🔄 รีเซ็ต (Reset)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: PART 3 - VISUAL GRAMMAR (8 SCENES + EXERCISES)                 -->
+        <!-- ===================================================================== -->
+        <section id="tab4" class="tab-content hidden print-break-before space-y-6">
+            
+            <!-- 8 Illustrated Comic Cards -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold">แบบฝึกหัด Part 3: ดูภาพการ์ตูนแต่งประโยค (Visual Grammar)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">สังเกตเหตุการณ์ที่กำลังทำอยู่ (Past Continuous) และเหตุการณ์ที่เกิดขึ้นแทรก (Past Simple) จากภาพทั้ง 8 ภาพ</p>
+                </div>
+
+                <div id="visualScenesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Rendered via JS with Custom SVGs -->
+                </div>
+            </div>
+
+            <!-- Exercise A: Pictures 1-4 Positive/Negative Fill-in -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-sky-600 dark:text-sky-400">กิจกรรมที่ 3.1: เติมประโยคบอกเล่าหรือปฏิเสธให้ตรงกับภาพ 1–4</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ระวังตัวหลอก! ดูภาพให้ดีว่าเขากำลังทำสิ่งนั้นอยู่จริงหรือไม่ (ถ้าไม่ได้ทำ ให้ใช้รูปปฏิเสธ <span class="eng-text font-semibold">wasn't / weren't / didn't</span>)</p>
+                    </div>
+                    <div id="exAScoreBadge" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 font-bold text-sm">
+                        คะแนน: <span id="exAScoreText">0</span> / 6
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-4 text-sm sm:text-base">
+                    <!-- Item 1 (Example) -->
+                    <div class="p-3.5 rounded-xl theme-sub border">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-500/20">ภาพที่ 1 (ตัวอย่าง)</span>
+                        </div>
+                        <p class="eng-text leading-relaxed">
+                            They (sleep) <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold underline">weren't sleeping</span> when the baby (start) <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold underline">started</span> crying.
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">💡 อธิบาย: ในภาพทั้งสองคนนั่งอ่านหนังสือและฟังเพลงอยู่ ไม่ได้หลับ จึงใช้รูปปฏิเสธ weren't sleeping</p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="p-3.5 rounded-xl theme-sub border" id="exA-row-2">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-sky-500/20 text-sky-600 dark:text-sky-300">ภาพที่ 2</span>
+                        </div>
+                        <div class="eng-text leading-loose">
+                            She (have) 
+                            <input type="text" id="exA-2-1" placeholder="คำตอบที่ 1" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            an accident while she (cycle) 
+                            <input type="text" id="exA-2-2" placeholder="คำตอบที่ 2" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            to school.
+                        </div>
+                        <div id="exA-fb-2" class="hidden mt-2 text-xs sm:text-sm p-2.5 rounded-lg"></div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="p-3.5 rounded-xl theme-sub border" id="exA-row-3">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-sky-500/20 text-sky-600 dark:text-sky-300">ภาพที่ 3</span>
+                        </div>
+                        <div class="eng-text leading-loose">
+                            He (do) 
+                            <input type="text" id="exA-3-1" placeholder="คำตอบที่ 1" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            his English homework when the computer (catch) 
+                            <input type="text" id="exA-3-2" placeholder="คำตอบที่ 2" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            fire.
+                        </div>
+                        <div id="exA-fb-3" class="hidden mt-2 text-xs sm:text-sm p-2.5 rounded-lg"></div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="p-3.5 rounded-xl theme-sub border" id="exA-row-4">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-sky-500/20 text-sky-600 dark:text-sky-300">ภาพที่ 4</span>
+                        </div>
+                        <div class="eng-text leading-loose">
+                            She (play) 
+                            <input type="text" id="exA-4-1" placeholder="คำตอบที่ 1" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            with the dog when it (decide) 
+                            <input type="text" id="exA-4-2" placeholder="คำตอบที่ 2" class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                            to bite her.
+                        </div>
+                        <div id="exA-fb-4" class="hidden mt-2 text-xs sm:text-sm p-2.5 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex flex-wrap gap-3 no-print">
+                    <button onclick="checkExA()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer">
+                        ✅ ตรวจคำตอบ (ข้อ 3.1)
+                    </button>
+                    <button onclick="showAnswersExA()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer">
+                        💡 แสดงเฉลย
+                    </button>
+                    <button onclick="resetExA()" class="px-5 py-2.5 rounded-xl theme-sub border hover:border-slate-400 font-semibold text-sm transition-all active:scale-95 cursor-pointer">
+                        🔄 รีเซ็ต
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise B: Pictures 5-8 Q&A Interactive Cards -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="pb-3 border-b border-slate-200 dark:border-slate-700">
+                    <h3 class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400">กิจกรรมที่ 3.2: ฝึกแต่งประโยคถาม-ตอบ 2 คู่ ตามภาพที่ 5–8</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                        • คำถามที่ 1: ถามว่า <strong>"กำลังทำอะไรอยู่ตอนเกิดเหตุ?"</strong> (ใช้ <span class="eng-text font-semibold">Past Continuous</span>)<br>
+                        • คำถามที่ 2: ถามว่า <strong>"ทำอะไรต่อหลังจากนั้น?"</strong> (ใช้ <span class="eng-text font-semibold">Past Simple</span> จินตนาการคำตอบได้เลย)
+                    </p>
+                </div>
+
+                <div id="exBContainer" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // 1. DATA DEFINITIONS
+        // =========================================================================
+
+        const part1Data = [
+            {
+                id: 1,
+                before: "The plane",
+                options: ["WAS FLYING", "FLEW"],
+                after: "to Paris when it crashed.",
+                answer: "WAS FLYING",
+                explanation: "เครื่องบินกำลังบินอยู่ (เหตุการณ์ต่อเนื่องยาวนาน = Past Continuous) แล้วจู่ ๆ ก็เกิดเหตุการณ์เครื่องบินตกแทรกเข้ามา (when it crashed)"
+            },
+            {
+                id: 2,
+                before: "The students",
+                options: ["WAITED", "WERE WAITING"],
+                after: "for the bus when it started to rain.",
+                answer: "WERE WAITING",
+                explanation: "นักเรียนกำลังยืนรอรถเมล์อยู่ (Past Continuous) แล้วฝนก็เริ่มตกลงมาแทรก (when it started to rain)"
+            },
+            {
+                id: 3,
+                before: "We were crossing when the traffic lights",
+                options: ["TURNED", "WAS TURNING"],
+                after: "red.",
+                answer: "TURNED",
+                explanation: "เรากำลังข้ามถนนอยู่ แล้วไฟจราจรก็เปลี่ยนเป็นสีแดงกะทันหัน (เหตุการณ์สั้น ๆ ที่เกิดแทรกหลัง when ใช้ Past Simple: TURNED)"
+            },
+            {
+                id: 4,
+                before: "When their mother called, the children",
+                options: ["PLAYED", "WERE PLAYING"],
+                after: "games.",
+                answer: "WERE PLAYING",
+                explanation: "ตอนที่แม่โทรมา (เหตุการณ์แทรก) เด็ก ๆ กำลังเล่นเกมอยู่ก่อนแล้ว (Past Continuous: WERE PLAYING)"
+            },
+            {
+                id: 5,
+                before: "Sue",
+                options: ["WAS WASHING", "WASHED"],
+                after: "the dishes when the phone rang.",
+                answer: "WAS WASHING",
+                explanation: "ซูกำลังล้างจานอยู่ (Past Continuous) แล้วโทรศัพท์ก็ดังขึ้นแทรก (when the phone rang)"
+            },
+            {
+                id: 6,
+                before: "My father",
+                options: ["WAS COOKING", "COOKED"],
+                after: "lunch when I got home.",
+                answer: "WAS COOKING",
+                explanation: "พ่อกำลังทำอาหารกลางวันอยู่ตอนที่ฉันกลับถึงบ้าน (หมายเหตุ: ในใบงานต้นฉบับพิมพ์ตัวเลือกผิดเป็น WERE COOKING แต่ประธานคือ My father คนเดียว จึงต้องใช้ WAS COOKING ครับ)"
+            },
+            {
+                id: 7,
+                before: "Jim",
+                options: ["WAS BREAKING", "BROKE"],
+                after: "his leg when he was playing golf.",
+                answer: "BROKE",
+                explanation: "จิมขาหัก (เหตุการณ์สั้น ๆ เกิดขึ้นทันที = Past Simple: BROKE) ในขณะที่เขากำลังเล่นกอล์ฟอยู่"
+            },
+            {
+                id: 8,
+                before: "My brother was jumping on the bed when my mum",
+                options: ["WALKED", "WAS WALKING"],
+                after: "in.",
+                answer: "WALKED",
+                explanation: "น้องชายกำลังกระโดดเล่นบนเตียงอยู่ แล้วแม่ก็เดินเข้ามาแทรก (เหตุการณ์สั้นหลัง when ใช้ Past Simple: WALKED)"
+            },
+            {
+                id: 9,
+                before: "Someone",
+                options: ["WAS TAKING", "TOOK"],
+                after: "Peter's bag while he was making a phone call.",
+                answer: "TOOK",
+                explanation: "มีคนหยิบกระเป๋าของปีเตอร์ไป (เหตุการณ์สั้น = Past Simple: TOOK) ระหว่างที่เขากำลังคุยโทรศัพท์อยู่ (while he was making...)"
+            },
+            {
+                id: 10,
+                before: "When I",
+                options: ["ARRIVED", "WAS ARRIVING"],
+                after: ", I went into the kitchen.",
+                answer: "ARRIVED",
+                explanation: "เป็นเหตุการณ์เกิดต่อเนื่องตามลำดับ (1 → 2): พอฉันมาถึง ฉันก็เดินเข้าครัวทันที ไม่ได้ทำค้างไว้ จึงใช้ Past Simple (ARRIVED) ทั้งคู่"
+            }
+        ];
+
+        const part2Data = [
+            {
+                id: 1,
+                segments: ["When the teacher ", " (come) into the room, two boys ", " (play) football."],
+                answers: ["came", "were playing"],
+                explanation: "ครูเดินเข้ามา (สั้น/แทรก = came) ตอนที่เด็กชาย 2 คนกำลังเตะฟุตบอลกันอยู่ (กำลังทำ = were playing)"
+            },
+            {
+                id: 2,
+                segments: ["Peter ", " (turn on) the TV, but nothing ", " (happen)."],
+                answers: ["turned on", "happened"],
+                explanation: "เหตุการณ์เกิดต่อเนื่องตามลำดับ: ปีเตอร์เปิดทีวี แต่ไม่มีอะไรเกิดขึ้น ใช้ Past Simple (V.2) ทั้งสองช่อง"
+            },
+            {
+                id: 3,
+                segments: ["When Helen ", " (walk) to school, she ", " (see) the old man again."],
+                answers: ["was walking", "saw"],
+                explanation: "ขณะที่เฮเลนกำลังเดินไปโรงเรียน (was walking) เธอก็เห็นชายชราคนนั้นอีกครั้ง (เหตุการณ์แทรก = saw)"
+            },
+            {
+                id: 4,
+                segments: ["While we ", " (run) in the park, Mary ", " (fall over)."],
+                answers: ["were running", "fell over"],
+                explanation: "หลัง While ใช้ Past Continuous (were running) ส่วนแมรี่หกล้มเป็นเหตุการณ์สั้น ๆ ใช้ Past Simple (fell over)"
+            },
+            {
+                id: 5,
+                segments: ["At 7.00 Tony ", " (get) out of bed, and ", " (go) into the bathroom."],
+                answers: ["got", "went"],
+                explanation: "เหตุการณ์เกิดตามลำดับเวลาตอน 7 โมง: ลุกจากเตียง (got) แล้วเดินเข้าห้องน้ำ (went) ใช้ V.2 ทั้งคู่"
+            },
+            {
+                id: 6,
+                segments: ["While Kate ", " (drink) some milk, she ", " (drop) the glass."],
+                answers: ["was drinking", "dropped"],
+                explanation: "ระหว่างที่เคทกำลังดื่มนม (was drinking) เธอก็ทำแก้วหลุดมือตก (dropped - เบิ้ล p ก่อนเติม ed)"
+            },
+            {
+                id: 7,
+                segments: ["While I ", " (listen) to music, I ", " (hear) the doorbell."],
+                answers: ["was listening", "heard"],
+                explanation: "ระหว่างที่ฉันกำลังฟังเพลง (was listening) ฉันก็ได้ยินเสียงกริ่งประตู (hear เป็นกริยาการรับรู้และเกิดแทรก ใช้ heard)"
+            }
+        ];
+
+        const visualScenes = [
+            {
+                num: 1,
+                title: "ภาพที่ 1: ห้องนั่งเล่น",
+                desc: "ทั้งสองคนกำลังนั่งพักผ่อนบนโซฟา (อ่านหนังสือ/ฟังเพลง) ตอนที่เด็กทารกเริ่มร้องไห้",
+                sample: "They were relaxing in the living room when the baby started crying.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- Doorway & Crying Baby -->
+                        <rect x="145" y="15" width="42" height="85" fill="none" stroke="#64748b" stroke-width="2"/>
+                        <circle cx="166" cy="48" r="7" fill="#f59e0b"/>
+                        <path d="M162 50 Q166 46 170 50" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+                        <text x="150" y="34" font-size="9" fill="#ef4444" font-weight="bold">WAH! 😭</text>
+                        <!-- Sofa -->
+                        <rect x="15" y="65" width="115" height="35" rx="6" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+                        <!-- Person 1 Reading -->
+                        <circle cx="42" cy="48" r="8" fill="#94a3b8"/>
+                        <rect x="33" y="57" width="18" height="20" rx="4" fill="#38bdf8"/>
+                        <rect x="48" y="56" width="12" height="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                        <!-- Person 2 Music -->
+                        <circle cx="98" cy="48" r="8" fill="#94a3b8"/>
+                        <rect x="89" y="57" width="18" height="20" rx="4" fill="#f59e0b"/>
+                        <path d="M90 46 Q98 36 106 46" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <text x="108" y="42" font-size="10">🎵</text>
+                      </svg>`
+            },
+            {
+                num: 2,
+                title: "ภาพที่ 2: ถนนหน้าโรงเรียน",
+                desc: "เด็กผู้หญิงกำลังปั่นจักรยานไปโรงเรียน ตอนที่รถเก๋ง 2 คันชนกัน (ตัวเธอเองไม่ได้เกิดอุบัติเหตุ)",
+                sample: "Two cars crashed while she was cycling to school.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <line x1="0" y1="95" x2="200" y2="95" stroke="#64748b" stroke-width="2"/>
+                        <!-- Crashed Cars -->
+                        <rect x="15" y="68" width="48" height="22" rx="4" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="2"/>
+                        <rect x="75" y="68" width="48" height="22" rx="4" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="53" y="62" font-size="14">💥</text>
+                        <!-- Girl Cycling -->
+                        <circle cx="152" cy="86" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="180" cy="86" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M152 86 L166 74 L180 86 M166 74 L163 64" stroke="#38bdf8" stroke-width="2" fill="none"/>
+                        <circle cx="164" cy="54" r="6" fill="#38bdf8"/>
+                        <text x="148" y="42" font-size="9" fill="#38bdf8" font-weight="bold">Cycling 🚲</text>
+                      </svg>`
+            },
+            {
+                num: 3,
+                title: "ภาพที่ 3: โต๊ะทำการบ้าน",
+                desc: "เด็กผู้ชายกำลังทำการบ้านวิชาภาษาอังกฤษ ตอนที่เครื่องคอมพิวเตอร์เกิดไฟลุกไหม้",
+                sample: "He was doing his English homework when the computer caught fire.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- Desk -->
+                        <line x1="15" y1="92" x2="185" y2="92" stroke="#64748b" stroke-width="3"/>
+                        <!-- PC Tower on Fire -->
+                        <rect x="22" y="48" width="24" height="44" rx="2" fill="#475569"/>
+                        <text x="22" y="42" font-size="18">🔥</text>
+                        <!-- Monitor -->
+                        <rect x="54" y="45" width="46" height="34" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="58" y="60" font-size="6.5" fill="#38bdf8" font-weight="bold">ENGLISH</text>
+                        <text x="58" y="69" font-size="6.5" fill="#38bdf8">HOMEWORK</text>
+                        <!-- Boy Shocked -->
+                        <circle cx="142" cy="52" r="9" fill="#f59e0b"/>
+                        <path d="M130 88 L134 65 L150 65 L154 88" fill="#38bdf8"/>
+                        <text x="155" y="48" font-size="14">😱</text>
+                      </svg>`
+            },
+            {
+                num: 4,
+                title: "ภาพที่ 4: หน้าร้านขายรองเท้า",
+                desc: "ผู้หญิงกำลังยืนดูรองเท้าในตู้กระจกหน้าร้าน ตอนที่สุนัขตัวหนึ่งวิ่งเข้ามากัดเธอ",
+                sample: "She was looking in the shop window when a dog bit her.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- Shop Window -->
+                        <rect x="135" y="20" width="52" height="75" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="148" y="55" font-size="16">👠</text>
+                        <!-- Woman -->
+                        <circle cx="112" cy="44" r="8" fill="#f59e0b"/>
+                        <rect x="104" y="54" width="16" height="38" rx="4" fill="#ec4899"/>
+                        <!-- Dog Biting -->
+                        <rect x="52" y="72" width="34" height="16" rx="5" fill="#94a3b8"/>
+                        <circle cx="90" cy="72" r="8" fill="#94a3b8"/>
+                        <text x="86" y="60" font-size="11" fill="#ef4444" font-weight="bold">CHOMP!</text>
+                      </svg>`
+            },
+            {
+                num: 5,
+                title: "ภาพที่ 5: หน้าบ้านตอนกลางคืน",
+                desc: "โจรกำลังขโมยทีวี ตอนที่ตำรวจเดินมาเห็นเข้าพอดี (จากนั้นโจรก็ทิ้งทีวีแล้ววิ่งหนี)",
+                sample: "He was stealing a TV when the policeman arrived.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-900 border border-slate-700">
+                        <text x="15" y="24" font-size="12">🌙</text>
+                        <!-- Policeman -->
+                        <circle cx="38" cy="52" r="7" fill="#38bdf8"/>
+                        <rect x="30" y="61" width="16" height="32" rx="3" fill="#0284c7"/>
+                        <text x="26" y="42" font-size="9" fill="#38bdf8" font-weight="bold">POLICE</text>
+                        <!-- Burglar carrying TV -->
+                        <circle cx="145" cy="50" r="8" fill="#cbd5e1"/>
+                        <rect x="138" y="47" width="14" height="4" fill="#0f172a"/>
+                        <rect x="136" y="60" width="18" height="34" rx="3" fill="#64748b"/>
+                        <rect x="108" y="56" width="26" height="22" rx="2" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+                        <text x="113" y="70" font-size="8" fill="#0f172a" font-weight="bold">TV</text>
+                      </svg>`
+            },
+            {
+                num: 6,
+                title: "ภาพที่ 6: สนามบาสเกตบอล",
+                desc: "เด็กชาย 2 คนกำลังเล่นบาสเกตบอลกลางแจ้ง ตอนที่ฝนเริ่มตกลงมา",
+                sample: "They were playing basketball when it started to rain.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- Rain Clouds -->
+                        <text x="20" y="24" font-size="14">🌧️ 🌧️ 🌧️</text>
+                        <!-- Hoop -->
+                        <line x1="175" y1="25" x2="175" y2="95" stroke="#64748b" stroke-width="3"/>
+                        <ellipse cx="162" cy="42" rx="10" ry="3" fill="none" stroke="#ef4444" stroke-width="2"/>
+                        <!-- Players -->
+                        <circle cx="65" cy="58" r="7" fill="#f59e0b"/>
+                        <rect x="58" y="66" width="14" height="26" rx="3" fill="#38bdf8"/>
+                        <circle cx="118" cy="54" r="7" fill="#f59e0b"/>
+                        <rect x="111" y="62" width="14" height="28" rx="3" fill="#10b981"/>
+                        <text x="130" y="44" font-size="13">🏀</text>
+                      </svg>`
+            },
+            {
+                num: 7,
+                title: "ภาพที่ 7: ห้องน้ำและโถงทางเดิน",
+                desc: "ผู้หญิงกำลังนอนแช่น้ำในอ่างอาบน้ำอย่างสบายใจ ตอนที่เสียงโทรศัพท์ดังขึ้น",
+                sample: "She was having a bath when the phone rang.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- Ringing Phone in background -->
+                        <rect x="22" y="24" width="34" height="24" rx="4" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.5"/>
+                        <text x="29" y="40" font-size="13">☎️🔔</text>
+                        <!-- Bathtub -->
+                        <path d="M75 68 L180 68 L170 98 L85 98 Z" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="155" cy="58" r="8" fill="#f59e0b"/>
+                        <text x="95" y="65" font-size="11">🫧🫧🫧</text>
+                      </svg>`
+            },
+            {
+                num: 8,
+                title: "ภาพที่ 8: ป้ายรถเมล์",
+                desc: "เด็กสาว 2 คนกำลังยืนรอรถเมล์อยู่ที่ป้าย ตอนที่จานบิน UFO บินโผล่มาบนท้องฟ้า",
+                sample: "They were waiting at the bus stop when they saw a UFO.",
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <!-- UFO -->
+                        <ellipse cx="55" cy="28" rx="22" ry="7" fill="#10b981"/>
+                        <path d="M43 25 Q55 12 67 25" fill="#38bdf8"/>
+                        <text x="28" y="48" font-size="9" fill="#10b981" font-weight="bold">A UFO! 🛸</text>
+                        <!-- Bus Stop Sign -->
+                        <line x1="115" y1="30" x2="115" y2="98" stroke="#64748b" stroke-width="2.5"/>
+                        <rect x="102" y="30" width="26" height="16" rx="2" fill="#f59e0b"/>
+                        <text x="105" y="41" font-size="6.5" fill="#0f172a" font-weight="bold">BUS STOP</text>
+                        <!-- Two Girls -->
+                        <circle cx="145" cy="56" r="7" fill="#f59e0b"/>
+                        <rect x="138" y="64" width="14" height="30" rx="3" fill="#ec4899"/>
+                        <circle cx="170" cy="58" r="7" fill="#f59e0b"/>
+                        <rect x="163" y="66" width="14" height="28" rx="3" fill="#8b5cf6"/>
+                      </svg>`
+            }
+        ];
+
+        const exBData = [
+            {
+                scene: "ภาพที่ 5 (โจรขโมยทีวี — ตัวอย่างในชีต)",
+                q1: "What was he doing when the policeman arrived?",
+                a1: "He was stealing a TV.",
+                q2: "What did he do when the policeman arrived?",
+                a2: "He dropped the TV and ran away.",
+                isExample: true
+            },
+            {
+                scene: "ภาพที่ 6 (เล่นบาสเกตบอลกลางสายฝน)",
+                q1: "What were they doing when it started to rain?",
+                a1: "They were playing basketball.",
+                q2: "What did they do when it started to rain?",
+                a2: "They stopped playing and ran home. (หรือ took shelter)",
+                isExample: false
+            },
+            {
+                scene: "ภาพที่ 7 (นอนแช่น้ำในอ่างอาบน้ำ)",
+                q1: "What was she doing when the phone rang?",
+                a1: "She was having a bath. (หรือ taking a bath)",
+                q2: "What did she do when the phone rang?",
+                a2: "She got out of the bath and answered it. (หรือ ignored it)",
+                isExample: false
+            },
+            {
+                scene: "ภาพที่ 8 (ยืนรอที่ป้ายรถเมล์)",
+                q1: "What were they doing when they saw a UFO?",
+                a1: "They were waiting for a bus (at the bus stop).",
+                q2: "What did they do when they saw a UFO?",
+                a2: "They screamed and ran away. (หรือ took a photo)",
+                isExample: false
+            }
+        ];
+
+        // =========================================================================
+        // 2. THEME & TAB NAVIGATION LOGIC
+        // =========================================================================
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+
+            if (isDark) {
+                icon.textContent = '☀️';
+                label.textContent = 'โหมดสว่าง (Light)';
+            } else {
+                icon.textContent = '🌙';
+                label.textContent = 'โหมดมืด (Dark)';
+            }
+        }
+
+        function prepareAndPrint() {
+            // Switch to Light mode automatically for clean printing if currently dark
+            const htmlEl = document.documentElement;
+            const wasDark = htmlEl.classList.contains('dark');
+            if (wasDark) {
+                htmlEl.classList.remove('dark');
+                document.getElementById('themeIcon').textContent = '🌙';
+                document.getElementById('themeLabel').textContent = 'โหมดมืด (Dark)';
+            }
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show selected tab content
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Update button active styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'font-bold', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300', 'font-semibold');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'font-semibold');
+            activeBtn.classList.add('bg-sky-500', 'text-slate-950', 'font-bold', 'shadow-sm');
+        }
+
+        // =========================================================================
+        // 3. PART 1 RENDER & INTERACTION (MULTIPLE CHOICE)
+        // =========================================================================
+
+        let part1Selections = {};
+
+        function renderPart1() {
+            const container = document.getElementById('part1QuestionsList');
+            container.innerHTML = part1Data.map(item => `
+                <div id="p1-card-${item.id}" class="p-4 rounded-xl theme-sub border transition-all">
+                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base eng-text leading-relaxed">
+                        <span class="font-bold text-sky-600 dark:text-sky-400 mr-1">${item.id}.</span>
+                        <span>${item.before}</span>
+                        <div class="inline-flex rounded-xl p-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 gap-1">
+                            ${item.options.map(opt => `
+                                <button type="button"
+                                    onclick="selectPart1Option(${item.id}, '${opt}')"
+                                    id="p1-opt-${item.id}-${opt.replace(/\s+/g, '_')}"
+                                    class="p1-opt-btn-${item.id} px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-700">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <span>${item.after}</span>
+                    </div>
+                    <div id="p1-fb-${item.id}" class="hidden mt-2.5 text-xs sm:text-sm p-2.5 rounded-lg"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectPart1Option(qId, optionVal) {
+            part1Selections[qId] = optionVal;
+            // Reset styles for this question's buttons
+            document.querySelectorAll(`.p1-opt-btn-${qId}`).forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-sm');
+                btn.classList.add('text-slate-700', 'dark:text-slate-200');
+            });
+            // Highlight selected button
+            const selectedBtn = document.getElementById(`p1-opt-${qId}-${optionVal.replace(/\s+/g, '_')}`);
+            selectedBtn.classList.remove('text-slate-700', 'dark:text-slate-200');
+            selectedBtn.classList.add('bg-sky-500', 'text-slate-950', 'shadow-sm');
+        }
+
+        function checkPart1() {
+            let score = 0;
+            part1Data.forEach(item => {
+                const userChoice = part1Selections[item.id];
+                const fbEl = document.getElementById(`p1-fb-${item.id}`);
+                const cardEl = document.getElementById(`p1-card-${item.id}`);
+
+                fbEl.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                cardEl.classList.remove('border-emerald-500', 'border-rose-500');
+
+                if (userChoice === item.answer) {
+                    score++;
+                    cardEl.classList.add('border-emerald-500');
+                    fbEl.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+                    fbEl.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    cardEl.classList.add('border-rose-500');
+                    fbEl.classList.add('bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                    const chosenText = userChoice ? `คุณเลือก "${userChoice}"` : "ยังไม่ได้เลือกคำตอบ";
+                    fbEl.innerHTML = `❌ <strong>ยังไม่ถูก</strong> (${chosenText}) • เฉลยคือ <strong class="eng-text underline">${item.answer}</strong><br><span class="opacity-90">💡 ${item.explanation}</span>`;
+                }
+            });
+
+            document.getElementById('part1ScoreText').textContent = score;
+            document.getElementById('part1ScoreBadge').classList.remove('hidden');
+        }
+
+        function resetPart1() {
+            part1Selections = {};
+            document.getElementById('part1ScoreBadge').classList.add('hidden');
+            renderPart1();
+        }
+
+        // =========================================================================
+        // 4. PART 2 RENDER & INTERACTION (FILL IN THE BLANKS)
+        // =========================================================================
+
+        function renderPart2() {
+            const container = document.getElementById('part2QuestionsList');
+            container.innerHTML = part2Data.map(item => `
+                <div id="p2-card-${item.id}" class="p-4 rounded-xl theme-sub border transition-all">
+                    <div class="text-sm sm:text-base eng-text leading-loose">
+                        <span class="font-bold text-sky-600 dark:text-sky-400 mr-1">${item.id}.</span>
+                        <span>${item.segments[0]}</span>
+                        <input type="text" id="p2-in-${item.id}-0" autocomplete="off" spellcheck="false" placeholder="ช่องที่ 1"
+                            class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                        <span>${item.segments[1]}</span>
+                        <input type="text" id="p2-in-${item.id}-1" autocomplete="off" spellcheck="false" placeholder="ช่องที่ 2"
+                            class="eng-text px-2.5 py-1 rounded-lg border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-semibold w-36 focus:outline-none focus:border-sky-500">
+                        <span>${item.segments[2]}</span>
+                    </div>
+                    <div id="p2-fb-${item.id}" class="hidden mt-2.5 text-xs sm:text-sm p-2.5 rounded-lg"></div>
+                </div>
+            `).join('');
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkPart2() {
+            let correctBlanks = 0;
+
+            part2Data.forEach(item => {
+                const in0 = document.getElementById(`p2-in-${item.id}-0`);
+                const in1 = document.getElementById(`p2-in-${item.id}-1`);
+                const fbEl = document.getElementById(`p2-fb-${item.id}`);
+                const cardEl = document.getElementById(`p2-card-${item.id}`);
+
+                const is0Correct = normalizeAnswer(in0.value) === item.answers[0];
+                const is1Correct = normalizeAnswer(in1.value) === item.answers[1];
+
+                if (is0Correct) correctBlanks++;
+                if (is1Correct) correctBlanks++;
+
+                // Style individual inputs
+                [in0, in1].forEach((input, idx) => {
+                    const ok = idx === 0 ? is0Correct : is1Correct;
+                    input.classList.remove('border-emerald-500', 'border-rose-500', 'text-emerald-600', 'dark:text-emerald-400', 'text-rose-600', 'dark:text-rose-400');
+                    if (ok) {
+                        input.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+                    } else {
+                        input.classList.add('border-rose-500', 'text-rose-600', 'dark:text-rose-400');
+                    }
+                });
+
+                fbEl.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                cardEl.classList.remove('border-emerald-500', 'border-rose-500');
+
+                if (is0Correct && is1Correct) {
+                    cardEl.classList.add('border-emerald-500');
+                    fbEl.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+                    fbEl.innerHTML = `✅ <strong>ถูกต้องทั้ง 2 ช่อง!</strong> — ${item.explanation}`;
+                } else {
+                    cardEl.classList.add('border-rose-500');
+                    fbEl.classList.add('bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                    fbEl.innerHTML = `❌ <strong>เฉลย:</strong> ช่องที่ 1 = <strong class="eng-text underline">${item.answers[0]}</strong> | ช่องที่ 2 = <strong class="eng-text underline">${item.answers[1]}</strong><br><span class="opacity-90">💡 ${item.explanation}</span>`;
+                }
+            });
+
+            document.getElementById('part2ScoreText').textContent = correctBlanks;
+            document.getElementById('part2ScoreBadge').classList.remove('hidden');
+        }
+
+        function showAnswersPart2() {
+            part2Data.forEach(item => {
+                document.getElementById(`p2-in-${item.id}-0`).value = item.answers[0];
+                document.getElementById(`p2-in-${item.id}-1`).value = item.answers[1];
+            });
+            checkPart2();
+        }
+
+        function resetPart2() {
+            document.getElementById('part2ScoreBadge').classList.add('hidden');
+            renderPart2();
+        }
+
+        // =========================================================================
+        // 5. PART 3 RENDER & INTERACTION (VISUAL GRAMMAR)
+        // =========================================================================
+
+        function renderVisualScenes() {
+            const grid = document.getElementById('visualScenesGrid');
+            grid.innerHTML = visualScenes.map(scene => `
+                <div class="theme-sub border rounded-xl p-3.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-sky-600 dark:text-sky-400">${scene.title}</span>
+                        </div>
+                        ${scene.svg}
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${scene.desc}</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700/70">
+                        <button onclick="toggleSceneSample(${scene.num})" class="w-full text-left text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center justify-between cursor-pointer no-print">
+                            <span>👁️ ดูประโยคตัวอย่าง</span>
+                            <span id="scene-arrow-${scene.num}">▼</span>
+                        </button>
+                        <p id="scene-sample-${scene.num}" class="hidden mt-1.5 text-xs eng-text font-semibold text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 p-2 rounded-lg">
+                            ${scene.sample}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSceneSample(num) {
+            const el = document.getElementById(`scene-sample-${num}`);
+            const arrow = document.getElementById(`scene-arrow-${num}`);
+            const isHidden = el.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▼' : '▲';
+        }
+
+        // Exercise A (Pictures 2-4)
+        const exAAnswers = {
+            2: {
+                a1: ["didn't have", "did not have"],
+                a2: ["was cycling"],
+                explanation: "ในภาพที่ 2 รถเก๋ง 2 คันชนกัน ส่วนเด็กผู้หญิงปั่นจักรยานผ่านไปเฉย ๆ ไม่ได้เกิดอุบัติเหตุ จึงใช้รูปปฏิเสธ didn't have และ while + was cycling"
+            },
+            3: {
+                a1: ["was doing"],
+                a2: ["caught"],
+                explanation: "เขากำลังทำการบ้านภาษาอังกฤษอยู่ (was doing) ตอนที่คอมพิวเตอร์ติดไฟ (catch ผันเป็นช่อง 2 คือ caught)"
+            },
+            4: {
+                a1: ["wasn't playing", "was not playing"],
+                a2: ["decided"],
+                explanation: "ในภาพที่ 4 เธอกำลังยืนดูรองเท้าหน้าร้าน ไม่ได้เล่นกับสุนัข จึงใช้รูปปฏิเสธ wasn't playing และ decided (V.2)"
+            }
+        };
+
+        function checkExA() {
+            let score = 0;
+            [2, 3, 4].forEach(num => {
+                const in1 = document.getElementById(`exA-${num}-1`);
+                const in2 = document.getElementById(`exA-${num}-2`);
+                const fbEl = document.getElementById(`exA-fb-${num}`);
+                const rowEl = document.getElementById(`exA-row-${num}`);
+
+                const ok1 = exAAnswers[num].a1.includes(normalizeAnswer(in1.value));
+                const ok2 = exAAnswers[num].a2.includes(normalizeAnswer(in2.value));
+
+                if (ok1) score++;
+                if (ok2) score++;
+
+                [in1, in2].forEach((inp, idx) => {
+                    const isOk = idx === 0 ? ok1 : ok2;
+                    inp.classList.remove('border-emerald-500', 'border-rose-500', 'text-emerald-600', 'dark:text-emerald-400', 'text-rose-600', 'dark:text-rose-400');
+                    inp.classList.add(isOk ? 'border-emerald-500' : 'border-rose-500', isOk ? 'text-emerald-600' : 'text-rose-600');
+                });
+
+                fbEl.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                rowEl.classList.remove('border-emerald-500', 'border-rose-500');
+
+                if (ok1 && ok2) {
+                    rowEl.classList.add('border-emerald-500');
+                    fbEl.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+                    fbEl.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${exAAnswers[num].explanation}`;
+                } else {
+                    rowEl.classList.add('border-rose-500');
+                    fbEl.classList.add('bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+                    fbEl.innerHTML = `❌ <strong>เฉลย:</strong> ช่องที่ 1 = <strong class="eng-text underline">${exAAnswers[num].a1[0]}</strong> | ช่องที่ 2 = <strong class="eng-text underline">${exAAnswers[num].a2[0]}</strong><br><span class="opacity-90">💡 ${exAAnswers[num].explanation}</span>`;
+                }
+            });
+
+            document.getElementById('exAScoreText').textContent = score;
+            document.getElementById('exAScoreBadge').classList.remove('hidden');
+        }
+
+        function showAnswersExA() {
+            [2, 3, 4].forEach(num => {
+                document.getElementById(`exA-${num}-1`).value = exAAnswers[num].a1[0];
+                document.getElementById(`exA-${num}-2`).value = exAAnswers[num].a2[0];
+            });
+            checkExA();
+        }
+
+        function resetExA() {
+            document.getElementById('exAScoreBadge').classList.add('hidden');
+            [2, 3, 4].forEach(num => {
+                [1, 2].forEach(idx => {
+                    const inp = document.getElementById(`exA-${num}-${idx}`);
+                    inp.value = '';
+                    inp.classList.remove('border-emerald-500', 'border-rose-500', 'text-emerald-600', 'dark:text-emerald-400', 'text-rose-600', 'dark:text-rose-400');
+                });
+                document.getElementById(`exA-fb-${num}`).classList.add('hidden');
+                document.getElementById(`exA-row-${num}`).classList.remove('border-emerald-500', 'border-rose-500');
+            });
+        }
+
+        // Exercise B (Pictures 5-8 Q&A)
+        function renderExB() {
+            const container = document.getElementById('exBContainer');
+            container.innerHTML = exBData.map((item, idx) => `
+                <div class="p-4 rounded-xl theme-sub border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-amber-600 dark:text-amber-400">${item.scene}</span>
+                        </div>
+                        
+                        ${!item.isExample ? `
+                            <div class="space-y-2 mb-3 no-print">
+                                <input type="text" placeholder="ลองฝึกพิมพ์คำถาม/คำตอบของตัวเองที่นี่..." class="w-full text-xs sm:text-sm eng-text px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:border-sky-500">
+                            </div>
+                        ` : ''}
+
+                        <div id="exB-ans-${idx}" class="${item.isExample ? '' : 'hidden'} space-y-2 text-xs sm:text-sm eng-text bg-slate-200/60 dark:bg-slate-900/80 p-3 rounded-lg border border-slate-300 dark:border-slate-700">
+                            <div>
+                                <p class="font-bold text-sky-600 dark:text-sky-400">Q1: ${item.q1}</p>
+                                <p class="text-emerald-600 dark:text-emerald-300 font-semibold">A1: ${item.a1}</p>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-300 dark:border-slate-700/70">
+                                <p class="font-bold text-amber-600 dark:text-amber-400">Q2: ${item.q2}</p>
+                                <p class="text-emerald-600 dark:text-emerald-300 font-semibold">A2: ${item.a2}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${!item.isExample ? `
+                        <button onclick="toggleExBAns(${idx})" id="exB-btn-${idx}" class="mt-3 w-full py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 font-bold text-xs transition-all cursor-pointer no-print">
+                            💡 คลิกดูแนวคำตอบ (Show Sample Q&A)
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function toggleExBAns(idx) {
+            const ansEl = document.getElementById(`exB-ans-${idx}`);
+            const btnEl = document.getElementById(`exB-btn-${idx}`);
+            const isHidden = ansEl.classList.toggle('hidden');
+            btnEl.textContent = isHidden ? '💡 คลิกดูแนวคำตอบ (Show Sample Q&A)' : '🔼 ซ่อนแนวคำตอบ';
+        }
+
+        // =========================================================================
+        // 6. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPart1();
+            renderPart2();
+            renderVisualScenes();
+            renderExB();
+        });
+    </script>
+</body>
+</html>
